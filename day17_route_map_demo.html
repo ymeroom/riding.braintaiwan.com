@@ -931,7 +931,7 @@
 
     <div class="main-layout">
         <div id="map"></div>
-        <div class="actual-ride" style="margin:12px 0;padding:12px 14px;border:2px solid #DC2626;border-radius:10px;background:#FEF2F2;color:#1F2937;font-size:14px;line-height:1.7;"><strong style="color:#B91C1C;">🚴 11/29 實騎紀錄</strong>（地圖上的紅色虛線；藍線是原計畫）<br><strong>35.2 km</strong> ・ 騎乘 <strong>3:13</strong>（全程 7:25）・ 爬升 <strong>131 m</strong> ・ 10:15 葛飾金町（花庵） → 17:40 藏前（Nui Hostel）<br>清晨先空車去水元公園看水杉林朝陽（06:47–07:36，這段沒有記錄）。10:15 退房：花庵 → 柴又・江戶川河堤往南 → 江戶川區葛西一帶午餐（11:32–12:31）→ 舞濱 迪士尼外圍，看灰姑娘城堡（13:22–13:57）→ 葛西臨海公園 Crystal View、大摩天輪，遠望富士山（14:28–14:54）→ 往西過荒川 → 東京都現代美術館旁 → 清澄白河 Blue Bottle（16:06–17:17）→ 藏前 Nui。淺草、清澄庭園這次沒去。<br><small>休息：11:32–12:31 江戶川區葛西一帶 午餐（11.5 km）、13:22–13:57 舞濱 迪士尼外圍（17.7 km）、14:28–14:54 葛西臨海公園（21.2 km）、16:06–17:17 清澄白河 Blue Bottle（31.9 km）。資料來源：Garmin 碼錶紀錄（已移除心率與時間戳；清晨水元公園往返未記錄、未計入；爬升為過濾雜訊後的值）。 <a href="actual/day17_actual.gpx" download>下載實騎 GPX</a></small></div><!-- /actual-ride -->
+        <div class="actual-ride" style="margin:12px 0;padding:12px 14px;border:2px solid #DC2626;border-radius:10px;background:#FEF2F2;color:#1F2937;font-size:14px;line-height:1.7;"><strong style="color:#B91C1C;">🚴 11/29 實騎紀錄</strong>（地圖上的紅色虛線；藍線是原計畫）<br><strong>35.2 km</strong> ・ 騎乘 <strong>3:13</strong>（全程 7:25）・ 爬升 <strong>131 m</strong> ・ 10:15 葛飾金町（花庵） → 17:40 藏前（Nui Hostel）<br>清晨先空車去水元公園看水杉林朝陽（06:47–07:36，這段沒有記錄）。10:15 退房：花庵 → 柴又・江戶川河堤往南 → 江戶川區葛西一帶 松屋午餐（11:32–12:31）→ 舞濱 迪士尼外圍，看灰姑娘城堡（13:22–13:57）→ 葛西臨海公園 Crystal View、大摩天輪，遠望富士山（14:28–14:54）→ 往西過荒川 → 東京都現代美術館旁 → 清澄白河 Blue Bottle（16:06–17:17）→ 藏前 Nui。淺草、清澄庭園這次沒去。<br><small>休息：11:32–12:31 江戶川區葛西一帶 松屋午餐（11.5 km）、13:22–13:57 舞濱 迪士尼外圍（17.7 km）、14:28–14:54 葛西臨海公園（21.2 km）、16:06–17:17 清澄白河 Blue Bottle（31.9 km）。資料來源：Garmin 碼錶紀錄（已移除心率與時間戳；清晨水元公園往返未記錄、未計入；爬升為過濾雜訊後的值）。 <a href="actual/day17_actual.gpx" download>下載實騎 GPX</a></small></div><!-- /actual-ride -->
         <div class="sidebar">
             <h3>
                 <span>📍 關鍵節點與轉折導引</span>
@@ -999,6 +999,7 @@ const actualLine = L.polyline(actualCoords.map(c => [c[1], c[0]]), { color: '#DC
 L.control.layers(null, { "計畫路線（藍）": polyline, "11/29 實騎路線（紅虛線）": actualLine }, { collapsed: false, position: 'bottomleft' }).addTo(map);
 map.fitBounds(polyline.getBounds().extend(actualLine.getBounds()), { padding: [30, 30] });
 // end actual ride
+
 
 
 // 3. Render Waypoints
