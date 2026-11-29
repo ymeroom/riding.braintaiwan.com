@@ -2368,5 +2368,154 @@
     "caption": "16:39 樹影夕陽"
    }
   ]
+ },
+ "17": {
+  "date": "11/29",
+  "km": 35.2,
+  "moving": "3:13",
+  "elapsed": "7:25",
+  "gain": 131,
+  "start": "10:15",
+  "end": "17:40",
+  "start_place": "葛飾金町（花庵）",
+  "end_place": "藏前（Nui Hostel）",
+  "route_note": "清晨先空車去水元公園看水杉林朝陽（06:47–07:36，這段沒有記錄）。10:15 退房：花庵 → 柴又・江戶川河堤往南 → 江戶川區葛西一帶午餐（11:32–12:31）→ 舞濱 迪士尼外圍，看灰姑娘城堡（13:22–13:57）→ 葛西臨海公園 Crystal View、大摩天輪，遠望富士山（14:28–14:54）→ 往西過荒川 → 東京都現代美術館旁 → 清澄白河 Blue Bottle（16:06–17:17）→ 藏前 Nui。淺草、清澄庭園這次沒去。",
+  "stops": [
+   "11:32–12:31 江戶川區葛西一帶 午餐（11.5 km）",
+   "13:22–13:57 舞濱 迪士尼外圍（17.7 km）",
+   "14:28–14:54 葛西臨海公園（21.2 km）",
+   "16:06–17:17 清澄白河 Blue Bottle（31.9 km）"
+  ],
+  "gpx": "actual/day17_actual.gpx",
+  "source": "Garmin 碼錶紀錄（已移除心率與時間戳；清晨水元公園往返未記錄、未計入；爬升為過濾雜訊後的值）",
+  "route_line": "金町花庵 ➔ 江戶川河堤 ➔ 葛西 ➔ 舞濱 ➔ 葛西臨海公園 ➔ 荒川 ➔ 清澄白河 Blue Bottle ➔ 藏前 Nui",
+  "timeline": [
+   {
+    "name": "起點：花庵（金町）",
+    "km": 0.0,
+    "type": "start",
+    "time": "10:15",
+    "coord": [
+     139.8644,
+     35.7678
+    ],
+    "desc": "退房出發。"
+   },
+   {
+    "name": "江戶川河堤（往南）",
+    "km": 5.0,
+    "type": "pivot",
+    "time": "10:44",
+    "coord": [
+     139.8874,
+     35.7292
+    ],
+    "desc": "沿江戶川右岸南下。"
+   },
+   {
+    "name": "🍱 葛西一帶 午餐",
+    "km": 11.5,
+    "type": "rest",
+    "time": "11:32",
+    "coord": [
+     139.8786,
+     35.6763
+    ],
+    "desc": "停約 1 小時。"
+   },
+   {
+    "name": "🏰 舞濱 迪士尼外圍",
+    "km": 17.7,
+    "type": "scenic",
+    "time": "13:22",
+    "coord": [
+     139.8813,
+     35.6365
+    ],
+    "desc": "遠看灰姑娘城堡。"
+   },
+   {
+    "name": "🎡 葛西臨海公園",
+    "km": 21.2,
+    "type": "scenic",
+    "time": "14:28",
+    "coord": [
+     139.8593,
+     35.6406
+    ],
+    "desc": "谷口吉生 Crystal View、大摩天輪、遠望富士山。"
+   },
+   {
+    "name": "荒川・中川河口",
+    "km": 28.1,
+    "type": "pivot",
+    "time": "15:45",
+    "coord": [
+     139.8328,
+     35.6669
+    ],
+    "desc": "往西過河進江東區。"
+   },
+   {
+    "name": "☕ 清澄白河 Blue Bottle",
+    "km": 31.9,
+    "type": "rest",
+    "time": "16:06",
+    "coord": [
+     139.8007,
+     35.6779
+    ],
+    "desc": "NOLA、覆盆子百匯、列日鬆餅、布丁。"
+   },
+   {
+    "name": "終點：Nui Hostel（藏前）",
+    "km": 35.2,
+    "type": "end",
+    "time": "17:40",
+    "coord": [
+     139.7947,
+     35.7045
+    ],
+    "desc": "連住兩晚。"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/photos/day17-mizumoto-shore-0647-woodblock.jpg",
+    "caption": "06:47 水元公園 水岸與水杉"
+   },
+   {
+    "src": "assets/photos/day17-metasequoia-sun-0659-woodblock.jpg",
+    "caption": "06:59 水杉林 朝陽與長影"
+   },
+   {
+    "src": "assets/photos/day17-metasequoia-gold-0700-woodblock.jpg",
+    "caption": "07:00 金色水杉"
+   },
+   {
+    "src": "assets/photos/day17-koaidame-sunrise-0708-woodblock.jpg",
+    "caption": "07:08 小合溜 朝陽"
+   },
+   {
+    "src": "assets/photos/day17-metasequoia-lake-0736-woodblock.jpg",
+    "caption": "07:36 湖畔水杉並木"
+   },
+   {
+    "src": "assets/photos/day17-kasai-crystalview-1432-woodblock.jpg",
+    "caption": "14:32 葛西臨海公園 Crystal View"
+   },
+   {
+    "src": "assets/photos/day17-fuji-heli-1448-woodblock.jpg",
+    "caption": "14:48 葛西望富士山與直升機"
+   },
+   {
+    "src": "assets/photos/day17-bluebottle-1609-woodblock.jpg",
+    "caption": "16:09 Blue Bottle 清澄白河"
+   },
+   {
+    "src": "assets/photos/day17-bluebottle-sweets-1637-woodblock.jpg",
+    "caption": "16:37 Blue Bottle 甜點與拿鐵"
+   }
+  ]
  }
 }
