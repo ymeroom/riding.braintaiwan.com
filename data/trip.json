@@ -23746,7 +23746,7 @@
     "range": "Day 16 – Day 19"
    },
    "subtitle": "圓滿篇",
-   "route_line": "秋葉原市區 ➔ 神田明神 ➔ CycleTrip Base 還車 ➔ 日暮里 ➔ 機場",
+   "route_line": "藏前 Nui ➔ 立教大學（池袋）➔ 六義園 ➔ 神田明神 ➔ CycleTrip Base 秋葉原 還車 ➔ 日暮里 Skyliner ➔ 成田機場",
    "nav": {
     "pref": "坡少",
     "km": 2.3,
@@ -23794,49 +23794,62 @@
    },
    "timeline": [
     {
-     "name": "起點：秋葉原",
-     "km": 0.0,
+     "name": "起點：Nui Hostel（藏前）",
      "type": "start",
+     "time": "07:50",
      "coord": [
-      139.7785,
-      35.6985
+      139.7947,
+      35.7045
      ],
-     "desc": "神田明神平安祈福還願。"
+     "desc": "退房、行李綁好出發。早上約 6–8°C，手套、外套都穿上。",
+     "km": 0.0
     },
     {
-     "name": "還車：CycleTrip Base 秋葉原",
-     "km": 2.5,
-     "type": "pivot",
+     "name": "📷 立教大學 池袋校區 正門",
+     "type": "scenic",
+     "time": "08:30",
      "coord": [
-      139.7785,
-      35.6985
+      139.7036,
+      35.7303
      ],
-     "desc": "11:00 前順利還車、驗車完畢。"
+     "desc": "1918 年紅磚本館（Morris Hall），外牆爬牆虎轉紅；正門前兩棵大雪松 12 月會做成聖誕樹（點燈在傍晚，早上看不到）。平日有學生上課，單車停校外，在正門一帶拍照即可。",
+     "km": 10.6
     },
     {
-     "name": "日暮里搭乘京成 Skyliner",
-     "km": 5.0,
-     "type": "waypoint",
+     "name": "🍁 六義園",
+     "type": "scenic",
+     "time": "09:05",
      "coord": [
-      139.771,
-      35.728
+      139.7465,
+      35.7305
      ],
-     "desc": "刷臉進站 36 分鐘直分成田機場。",
-     "mode": "train"
+     "desc": "補 Day 18：江戶時代柳澤吉保的回遊式庭園，09:00 開門，門票約 300 円。紅葉約在 11 月底到 12 月上旬，停 30–40 分鐘就要走。",
+     "km": 15.9
     },
     {
-     "name": "終點：成田國際機場",
-     "km": 7.9,
+     "name": "⛩️ 神田明神",
+     "type": "rest",
+     "time": "10:15",
+     "coord": [
+      139.768,
+      35.702
+     ],
+     "desc": "平安祈福還願，離還車點約 1 km。",
+     "km": 20.6
+    },
+    {
+     "name": "終點：CycleTrip Base 秋葉原 還車",
      "type": "end",
+     "time": "10:40",
      "coord": [
-      140.392,
-      35.772
+      139.7785,
+      35.6985
      ],
-     "desc": "滿載 19 天回憶圓滿返台。",
-     "mode": "train"
+     "desc": "11:00 前還車、驗車。之後步行或搭車到日暮里，京成 Skyliner 約 36 分鐘到成田機場。",
+     "km": 22.4
     }
    ],
-   "planned_km": 2.5,
+   "planned_km": 22.4,
    "hotel": {
     "name": "返台溫暖的家",
     "addr": "成田國際機場",
@@ -24957,7 +24970,65 @@
      "lon": 139.771305,
      "lat": 35.728235
     }
-   ]
+   ],
+   "original_plan": {
+    "route_line": "秋葉原市區 ➔ 神田明神 ➔ CycleTrip Base 還車 ➔ 日暮里 ➔ 機場",
+    "timeline": [
+     {
+      "name": "起點：秋葉原",
+      "km": 0.0,
+      "type": "start",
+      "coord": [
+       139.7785,
+       35.6985
+      ],
+      "desc": "神田明神平安祈福還願。"
+     },
+     {
+      "name": "還車：CycleTrip Base 秋葉原",
+      "km": 2.5,
+      "type": "pivot",
+      "coord": [
+       139.7785,
+       35.6985
+      ],
+      "desc": "11:00 前順利還車、驗車完畢。"
+     },
+     {
+      "name": "日暮里搭乘京成 Skyliner",
+      "km": 5.0,
+      "type": "waypoint",
+      "coord": [
+       139.771,
+       35.728
+      ],
+      "desc": "刷臉進站 36 分鐘直分成田機場。",
+      "mode": "train"
+     },
+     {
+      "name": "終點：成田國際機場",
+      "km": 7.9,
+      "type": "end",
+      "coord": [
+       140.392,
+       35.772
+      ],
+      "desc": "滿載 19 天回憶圓滿返台。",
+      "mode": "train"
+     }
+    ],
+    "planned_km": 2.5,
+    "meals": {},
+    "hotel": {
+     "name": "返台溫暖的家",
+     "addr": "成田國際機場",
+     "url": "https://www.google.com/maps/search/?api=1&query=%E6%88%90%E7%94%B0%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4",
+     "booked": false,
+     "bike": "🚲 順利還車完成",
+     "tel": null
+    }
+   },
+   "route_gain": 78
   }
  ]
 }
