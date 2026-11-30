@@ -2540,7 +2540,7 @@
   "end": "19:42",
   "start_place": "藏前（Nui Hostel）",
   "end_place": "日本橋室町（室町東駐輪場）",
-  "route_note": "晴：藏前 → 湯島・東大池之端一帶 → 東大本鄉 銀杏並木（09:40–10:21）→ 小石川後樂園（10:42–11:30）→ 飯田橋一帶休息 → 市谷・四谷 → 繪畫館・外苑銀杏並木（13:01–13:12）→ 原宿 神宮前路口 Omokado（13:47）→ 表參道：表參道 Hills、同潤館、TOD'S 表參道大樓（現為 Bottega Veneta）、Hermès、Loro Piana（14:10–14:39）→ 青山學院大學 正門（14:56–15:11）→ 澀谷 Blue Bottle（15:36–16:07）→ 東京 Midtown 草坪光球燈飾（16:34–17:19）→ 六本木之丘（17:25–17:58）→ 麻布台之丘 → 東京國際論壇・丸之內（18:41–19:29）→ 日本橋室町，金子半之助的稻庭烏龍麵晚餐，單車停室町東駐輪場過夜，人走回藏前（步行段不計）。六義園、皇居、國立新美術館這次沒去。",
+  "route_note": "晴：藏前 → 上野 不忍池（枯蓮、弁天堂） → 東大本鄉 銀杏並木（09:40–10:21）→ 小石川後樂園（10:42–11:30）→ 飯田橋一帶休息 → 市谷 → 四谷站（站旁的除草山羊）→ 繪畫館・外苑銀杏並木（13:01–13:12）→ 原宿 神宮前路口 Omokado（13:47）→ 表參道：表參道 Hills、同潤館、TOD'S 表參道大樓（現為 Bottega Veneta）、Hermès、Loro Piana（14:10–14:39）→ 青山學院大學 正門（14:56–15:11）→ 澀谷 Blue Bottle（15:36–16:07）→ 東京 Midtown 草坪光球燈飾（16:34–17:19）→ 六本木之丘（17:25–17:58）→ 麻布台之丘 → 東京國際論壇・丸之內（18:41–19:29）→ 日本橋室町，金子半之助的稻庭烏龍麵晚餐，單車停室町東駐輪場過夜，人走回藏前（步行段不計）。六義園、皇居、國立新美術館這次沒去。",
   "stops": [
    "09:40–10:21 東大本鄉 銀杏並木（4.6 km）",
    "10:42–11:30 小石川後樂園（8.9 km）",
@@ -2565,6 +2565,17 @@
      35.704
     ],
     "desc": "輕裝出發。"
+   },
+   {
+    "name": "上野 不忍池",
+    "km": 2.7,
+    "type": "scenic",
+    "time": "09:09",
+    "coord": [
+     139.7693,
+     35.7099
+    ],
+    "desc": "枯蓮與弁天堂、天鵝船。"
    },
    {
     "name": "🍂 東大本鄉 銀杏並木",
@@ -2675,6 +2686,84 @@
      35.6867
     ],
     "desc": "稻庭烏龍麵晚餐，單車停室內駐輪場，走回藏前。"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/photos/day18-shinobazu-lotus-0909-woodblock.jpg",
+    "caption": "09:09 不忍池 枯蓮與弁天堂"
+   },
+   {
+    "src": "assets/photos/day18-shinobazu-boats-0912-woodblock.jpg",
+    "caption": "09:12 不忍池 天鵝船"
+   },
+   {
+    "src": "assets/photos/day18-todai-ginkgo-1002-woodblock.jpg",
+    "caption": "10:02 東大本鄉 銀杏"
+   },
+   {
+    "src": "assets/photos/day18-koishikawa-dome-1055-woodblock.jpg",
+    "caption": "10:55 小石川後樂園 紅葉與東京巨蛋"
+   },
+   {
+    "src": "assets/photos/day18-koishikawa-pond-1058-woodblock.jpg",
+    "caption": "10:58 大泉水 與 東京巨蛋"
+   },
+   {
+    "src": "assets/photos/day18-koishikawa-maple-path-1108-woodblock.jpg",
+    "caption": "11:08 紅葉小徑"
+   },
+   {
+    "src": "assets/photos/day18-engetsukyo-1112-woodblock.jpg",
+    "caption": "11:12 圓月橋"
+   },
+   {
+    "src": "assets/photos/day18-koishikawa-bridge-1117-woodblock.jpg",
+    "caption": "11:17 一枚橋 紅葉倒影"
+   },
+   {
+    "src": "assets/photos/day18-koishikawa-maple-1121-woodblock.jpg",
+    "caption": "11:21 池畔紅葉"
+   },
+   {
+    "src": "assets/photos/day18-daisensui-1130-woodblock.jpg",
+    "caption": "11:30 大泉水 全景"
+   },
+   {
+    "src": "assets/photos/day18-yotsuya-goats-1237-woodblock.jpg",
+    "caption": "12:37 四谷站 除草山羊"
+   },
+   {
+    "src": "assets/photos/day18-gaien-ginkgo-1318-woodblock.jpg",
+    "caption": "13:18 外苑銀杏並木 與 繪畫館"
+   },
+   {
+    "src": "assets/photos/day18-sunnyhills-1330-woodblock.jpg",
+    "caption": "13:30 SunnyHills 木格子"
+   },
+   {
+    "src": "assets/photos/day18-omokado-1347-woodblock.jpg",
+    "caption": "13:47 神宮前路口 Omokado"
+   },
+   {
+    "src": "assets/photos/day18-dojunkan-1417-woodblock.jpg",
+    "caption": "14:17 表參道 Hills 同潤館"
+   },
+   {
+    "src": "assets/photos/day18-omotesando-hills-1418-woodblock.jpg",
+    "caption": "14:18 表參道 Hills"
+   },
+   {
+    "src": "assets/photos/day18-tods-building-1443-woodblock.jpg",
+    "caption": "14:43 TOD'S 表參道大樓 與 櫸樹"
+   },
+   {
+    "src": "assets/photos/day18-midtown-lights-1708-woodblock.jpg",
+    "caption": "17:08 東京 Midtown 燈海"
+   },
+   {
+    "src": "assets/photos/day18-tokyo-tower-1809-woodblock.jpg",
+    "caption": "18:09 東京鐵塔"
    }
   ]
  }

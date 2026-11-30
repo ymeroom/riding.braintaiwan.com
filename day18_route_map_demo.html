@@ -931,7 +931,7 @@
 
     <div class="main-layout">
         <div id="map"></div>
-        <div class="actual-ride" style="margin:12px 0;padding:12px 14px;border:2px solid #DC2626;border-radius:10px;background:#FEF2F2;color:#1F2937;font-size:14px;line-height:1.7;"><strong style="color:#B91C1C;">🚴 11/30 實騎紀錄</strong>（地圖上的紅色虛線；藍線是原計畫）<br><strong>32.3 km</strong> ・ 騎乘 <strong>3:02</strong>（全程 11:06）・ 爬升 <strong>152 m</strong> ・ 08:36 藏前（Nui Hostel） → 19:42 日本橋室町（室町東駐輪場）<br>晴：藏前 → 湯島・東大池之端一帶 → 東大本鄉 銀杏並木（09:40–10:21）→ 小石川後樂園（10:42–11:30）→ 飯田橋一帶休息 → 市谷・四谷 → 繪畫館・外苑銀杏並木（13:01–13:12）→ 原宿 神宮前路口 Omokado（13:47）→ 表參道：表參道 Hills、同潤館、TOD&#x27;S 表參道大樓（現為 Bottega Veneta）、Hermès、Loro Piana（14:10–14:39）→ 青山學院大學 正門（14:56–15:11）→ 澀谷 Blue Bottle（15:36–16:07）→ 東京 Midtown 草坪光球燈飾（16:34–17:19）→ 六本木之丘（17:25–17:58）→ 麻布台之丘 → 東京國際論壇・丸之內（18:41–19:29）→ 日本橋室町，金子半之助的稻庭烏龍麵晚餐，單車停室町東駐輪場過夜，人走回藏前（步行段不計）。六義園、皇居、國立新美術館這次沒去。<br><small>休息：09:40–10:21 東大本鄉 銀杏並木（4.6 km）、10:42–11:30 小石川後樂園（8.9 km）、13:01–13:12 外苑銀杏並木（14.2 km）、14:10–14:39 表參道（17.9 km）、15:36–16:07 澀谷 Blue Bottle（20.5 km）、16:34–17:19 東京 Midtown（24.4 km）、17:25–17:58 六本木之丘（25.5 km）、18:41–19:29 東京國際論壇・丸之內（30.9 km）。資料來源：Garmin 碼錶紀錄（已移除心率與時間戳；晚餐後從日本橋走回藏前的步行段已扣除；爬升為過濾雜訊後的值）。 <a href="actual/day18_actual.gpx" download>下載實騎 GPX</a></small></div><!-- /actual-ride -->
+        <div class="actual-ride" style="margin:12px 0;padding:12px 14px;border:2px solid #DC2626;border-radius:10px;background:#FEF2F2;color:#1F2937;font-size:14px;line-height:1.7;"><strong style="color:#B91C1C;">🚴 11/30 實騎紀錄</strong>（地圖上的紅色虛線；藍線是原計畫）<br><strong>32.3 km</strong> ・ 騎乘 <strong>3:02</strong>（全程 11:06）・ 爬升 <strong>152 m</strong> ・ 08:36 藏前（Nui Hostel） → 19:42 日本橋室町（室町東駐輪場）<br>晴：藏前 → 上野 不忍池（枯蓮、弁天堂） → 東大本鄉 銀杏並木（09:40–10:21）→ 小石川後樂園（10:42–11:30）→ 飯田橋一帶休息 → 市谷 → 四谷站（站旁的除草山羊）→ 繪畫館・外苑銀杏並木（13:01–13:12）→ 原宿 神宮前路口 Omokado（13:47）→ 表參道：表參道 Hills、同潤館、TOD&#x27;S 表參道大樓（現為 Bottega Veneta）、Hermès、Loro Piana（14:10–14:39）→ 青山學院大學 正門（14:56–15:11）→ 澀谷 Blue Bottle（15:36–16:07）→ 東京 Midtown 草坪光球燈飾（16:34–17:19）→ 六本木之丘（17:25–17:58）→ 麻布台之丘 → 東京國際論壇・丸之內（18:41–19:29）→ 日本橋室町，金子半之助的稻庭烏龍麵晚餐，單車停室町東駐輪場過夜，人走回藏前（步行段不計）。六義園、皇居、國立新美術館這次沒去。<br><small>休息：09:40–10:21 東大本鄉 銀杏並木（4.6 km）、10:42–11:30 小石川後樂園（8.9 km）、13:01–13:12 外苑銀杏並木（14.2 km）、14:10–14:39 表參道（17.9 km）、15:36–16:07 澀谷 Blue Bottle（20.5 km）、16:34–17:19 東京 Midtown（24.4 km）、17:25–17:58 六本木之丘（25.5 km）、18:41–19:29 東京國際論壇・丸之內（30.9 km）。資料來源：Garmin 碼錶紀錄（已移除心率與時間戳；晚餐後從日本橋走回藏前的步行段已扣除；爬升為過濾雜訊後的值）。 <a href="actual/day18_actual.gpx" download>下載實騎 GPX</a></small></div><!-- /actual-ride -->
         <div class="sidebar">
             <h3>
                 <span>📍 關鍵節點與轉折導引</span>
@@ -999,6 +999,7 @@ const actualLine = L.polyline(actualCoords.map(c => [c[1], c[0]]), { color: '#DC
 L.control.layers(null, { "計畫路線（藍）": polyline, "11/30 實騎路線（紅虛線）": actualLine }, { collapsed: false, position: 'bottomleft' }).addTo(map);
 map.fitBounds(polyline.getBounds().extend(actualLine.getBounds()), { padding: [30, 30] });
 // end actual ride
+
 
 
 // 3. Render Waypoints
