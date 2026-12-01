@@ -2770,5 +2770,137 @@
     "caption": "18:09 東京鐵塔"
    }
   ]
+ },
+ "19": {
+  "date": "12/1",
+  "km": 23.2,
+  "moving": "約 1:50",
+  "elapsed": "約 4:50",
+  "gain": 128,
+  "start": "10:45",
+  "end": "15:37",
+  "start_place": "日本橋室町（室町東駐輪場）",
+  "end_place": "秋葉原（CycleTrip Base 還車）",
+  "route_note": "晴：日本橋室町取車 → 池袋 立教大學，藤棚、本館與中庭、銀杏廣場，第一食堂吃學生餐，正門的兩棵大雪松（約 11:30–12:48）→ 大塚・巢鴨 → 六義園，雪吊倒影、中島、大泉水紅葉（約 13:20–14:53）→ 本鄉通・東大旁 → 秋葉原還車。之後從日暮里搭 Skyliner 往成田機場，19 天旅程結束。碼錶 13:21 在六義園才開始記錄：日本橋→立教（約 10.2 km）與立教→六義園（約 6.5 km）兩段依照片時間與 NAVITIME 紀錄，用建議路線補上，時間為推估。",
+  "stops": [
+   "約 11:30–12:48 立教大學・第一食堂午餐（10.2 km）",
+   "約 13:20–14:53 六義園（16.8 km）",
+   "15:20–15:26 本鄉一帶（21.2 km）"
+  ],
+  "gpx": "actual/day19_actual.gpx",
+  "source": "Garmin 碼錶紀錄（已移除心率與時間戳；13:21 前的 16.7 km 依照片時間與 NAVITIME 紀錄用建議路線補上，時間為推估；爬升為過濾雜訊後的值）",
+  "route_line": "日本橋室町 ➔ 立教大學（池袋）➔ 大塚・巢鴨 ➔ 六義園 ➔ 本鄉 ➔ 秋葉原 還車",
+  "timeline": [
+   {
+    "name": "起點：室町東駐輪場（日本橋）",
+    "km": 0.0,
+    "type": "start",
+    "time": "10:45",
+    "coord": [
+     139.7752,
+     35.6867
+    ],
+    "desc": "取車出發（此段補記，時間推估）。"
+   },
+   {
+    "name": "🏫 立教大學・第一食堂",
+    "km": 10.2,
+    "type": "scenic",
+    "time": "11:30",
+    "coord": [
+     139.7036,
+     35.7303
+    ],
+    "desc": "紅磚本館、銀杏、雪松，學生餐午餐。"
+   },
+   {
+    "name": "🍁 六義園",
+    "km": 16.8,
+    "type": "scenic",
+    "time": "13:20",
+    "coord": [
+     139.7465,
+     35.7314
+    ],
+    "desc": "雪吊倒影、中島、大泉水紅葉。"
+   },
+   {
+    "name": "終點：CycleTrip Base 秋葉原 還車",
+    "km": 23.2,
+    "type": "end",
+    "time": "15:37",
+    "coord": [
+     139.7738,
+     35.6958
+    ],
+    "desc": "還車後到日暮里搭 Skyliner 往成田機場。"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/photos/day19-rikkyo-pergola-1136-woodblock.jpg",
+    "caption": "11:36 立教 藤棚下望本館"
+   },
+   {
+    "src": "assets/photos/day19-rikkyo-quad-1138-woodblock.jpg",
+    "caption": "11:38 立教 本館與中庭"
+   },
+   {
+    "src": "assets/photos/day19-rikkyo-clocktower-1138-woodblock.jpg",
+    "caption": "11:38 本館時計塔 與 紅葉"
+   },
+   {
+    "src": "assets/photos/day19-rikkyo-ginkgo-1149-woodblock.jpg",
+    "caption": "11:49 立教 銀杏廣場"
+   },
+   {
+    "src": "assets/photos/day19-rikkyo-dining-hall-1159-woodblock.jpg",
+    "caption": "11:59 第一食堂 木樑大廳"
+   },
+   {
+    "src": "assets/photos/day19-rikkyo-lunch-1159-woodblock.jpg",
+    "caption": "11:59 學生餐 兩碗蓋飯"
+   },
+   {
+    "src": "assets/photos/day19-rikkyo-dining-door-1222-woodblock.jpg",
+    "caption": "12:22 第一食堂 拉丁文門楣"
+   },
+   {
+    "src": "assets/photos/day19-rikkyo-arch-1241-woodblock.jpg",
+    "caption": "12:41 本館拱門望中庭"
+   },
+   {
+    "src": "assets/photos/day19-rikkyo-cedar-ginkgo-1242-woodblock.jpg",
+    "caption": "12:42 雪松與銀杏"
+   },
+   {
+    "src": "assets/photos/day19-rikkyo-cedar-hall-1244-woodblock.jpg",
+    "caption": "12:44 雪松與本館"
+   },
+   {
+    "src": "assets/photos/day19-rikkyo-main-gate-1244-woodblock.jpg",
+    "caption": "12:44 立教正門 St. Paul's Christmas"
+   },
+   {
+    "src": "assets/photos/day19-rikugien-yukizuri-1338-woodblock.jpg",
+    "caption": "13:38 六義園 雪吊倒影"
+   },
+   {
+    "src": "assets/photos/day19-rikugien-nakajima-1338-woodblock.jpg",
+    "caption": "13:38 中島 松與立石"
+   },
+   {
+    "src": "assets/photos/day19-rikugien-maple-roots-1342-woodblock.jpg",
+    "caption": "13:42 紅葉與樹根"
+   },
+   {
+    "src": "assets/photos/day19-rikugien-pond-sun-1400-woodblock.jpg",
+    "caption": "14:00 大泉水 逆光紅葉"
+   },
+   {
+    "src": "assets/photos/day19-rikugien-lawn-1405-woodblock.jpg",
+    "caption": "14:05 六義園 紅葉"
+   }
+  ]
  }
 }
