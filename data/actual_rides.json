@@ -574,7 +574,85 @@
     }
    ],
    "dinner": []
-  }
+  },
+  "photos": [
+   {
+    "src": "assets/photos/day4-heart-arch-0629-woodblock.jpg",
+    "caption": "06:29 露台心形花環 與 晨光富士"
+   },
+   {
+    "src": "assets/photos/day4-window-fuji-0632-woodblock.jpg",
+    "caption": "06:32 民宿餐廳窗外的富士"
+   },
+   {
+    "src": "assets/photos/day4-fuji-dawn-0648-woodblock.jpg",
+    "caption": "06:48 朝陽照雪頂"
+   },
+   {
+    "src": "assets/photos/day4-momiji-corridor-0826-woodblock.jpg",
+    "caption": "08:26 紅葉回廊 逆光"
+   },
+   {
+    "src": "assets/photos/day4-momiji-canal-0826-woodblock.jpg",
+    "caption": "08:26 紅葉回廊 水渠"
+   },
+   {
+    "src": "assets/photos/day4-momiji-hedge-0835-woodblock.jpg",
+    "caption": "08:35 紅葉與水渠"
+   },
+   {
+    "src": "assets/photos/day4-susuki-fuji-0845-woodblock.jpg",
+    "caption": "08:45 芒草與富士"
+   },
+   {
+    "src": "assets/photos/day4-oishi-park-0856-woodblock.jpg",
+    "caption": "08:56 大石公園 薰衣草園與富士"
+   },
+   {
+    "src": "assets/photos/day4-pink-muhly-0904-woodblock.jpg",
+    "caption": "09:04 粉黛亂子草與富士"
+   },
+   {
+    "src": "assets/photos/day4-maple-lake-0923-woodblock.jpg",
+    "caption": "09:23 湖畔紅葉與富士"
+   },
+   {
+    "src": "assets/photos/day4-maple-branch-0936-woodblock.jpg",
+    "caption": "09:36 楓枝與富士"
+   },
+   {
+    "src": "assets/photos/day4-maple-frame-1014-woodblock.jpg",
+    "caption": "10:14 紅葉框住的富士"
+   },
+   {
+    "src": "assets/photos/day4-maple-frame-1018-woodblock.jpg",
+    "caption": "10:18 楓紅中的富士"
+   },
+   {
+    "src": "assets/photos/day4-fuji-lake-1033-woodblock.jpg",
+    "caption": "10:33 河口湖 與 雲帶富士"
+   },
+   {
+    "src": "assets/photos/day4-yamanakako-1254-woodblock.jpg",
+    "caption": "12:54 山中湖畔 單車道"
+   },
+   {
+    "src": "assets/photos/day4-kitaguchi-hongu-1452-woodblock.jpg",
+    "caption": "14:52 北口本宮冨士淺間神社 大鳥居"
+   },
+   {
+    "src": "assets/photos/day4-hoto-1626-woodblock.jpg",
+    "caption": "16:26 餺飥 鍋"
+   },
+   {
+    "src": "assets/photos/day4-basashi-1652-woodblock.jpg",
+    "caption": "16:52 馬肉刺身"
+   },
+   {
+    "src": "assets/photos/day4-hotel-night-1810-woodblock.jpg",
+    "caption": "18:10 抵達旅館"
+   }
+  ]
  },
  "5": {
   "date": "11/17",
