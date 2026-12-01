@@ -401,7 +401,37 @@
     }
    ],
    "dinner": []
-  }
+  },
+  "photos": [
+   {
+    "src": "assets/photos/day3-yukari-0731-woodblock.jpg",
+    "caption": "07:31 都留 ゲストハウスゆかり"
+   },
+   {
+    "src": "assets/photos/day3-tsuru-park-0732-woodblock.jpg",
+    "caption": "07:32 都留 公園紅葉"
+   },
+   {
+    "src": "assets/photos/day3-yoshida-udon-1205-woodblock.jpg",
+    "caption": "12:05 富士吉田 吉田烏龍麵"
+   },
+   {
+    "src": "assets/photos/day3-tunnel-1325-woodblock.jpg",
+    "caption": "13:25 雨中的隧道口"
+   },
+   {
+    "src": "assets/photos/day3-momiji-corridor-1405-woodblock.jpg",
+    "caption": "14:05 河口湖 紅葉回廊"
+   },
+   {
+    "src": "assets/photos/day3-momiji-branches-1408-woodblock.jpg",
+    "caption": "14:08 紅葉 與 水渠"
+   },
+   {
+    "src": "assets/photos/day3-orange-cabin-1520-woodblock.jpg",
+    "caption": "15:20 河口湖 Orange Cabin"
+   }
+  ]
  },
  "4": {
   "date": "11/16",
