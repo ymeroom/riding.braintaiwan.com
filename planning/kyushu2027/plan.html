@@ -1,0 +1,140 @@
+<title>九州單車 2027 春</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel log
+   IDEA a ferry-and-rail route card: stops on one line, each ride a stamp
+   PICTURE elevation strip: every riding day a column, width = km, height = climb, filled when done
+   COLOUR sea indigo ground band, sakura pink accent, volcanic green for done
+   TYPE Noto Serif TC 900 + Noto Sans TC
+   LAYOUT title + tallies on top, full-width strip under it, then weeks as lists; phone stacks rows */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0d1620);--ink:light-dark(#14202c,#e8eef3);--mute:light-dark(#5b6876,#9aa8b5);--line:light-dark(#dde3e8,#25333f);--sea:light-dark(#1d3f6e,#7fa7dc);--seaf:light-dark(#e6eef8,#14263a);--pink:light-dark(#e0457b,#ff7aa6);--done:light-dark(#2f8a57,#5fcf8d);--card:light-dark(#fff,#121e2a);--rest:light-dark(#f3efe6,#1a2430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--seaf);padding-bottom:12px}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+h1{font:900 clamp(32px,5vw,50px)/1.05 "Noto Serif TC",serif;letter-spacing:-.02em;margin:0;color:var(--sea)}
+.sub{margin:8px 0 0;color:var(--mute)}
+.tally{display:flex;gap:28px;flex-wrap:wrap}
+.tally div{display:flex;flex-direction:column}
+.tally b{font:700 30px/1.1 "Noto Serif TC",serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tally span{font-size:13px;color:var(--mute)}
+.fig{position:relative;height:220px;margin-top:18px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.status{font-size:13px;color:var(--mute);margin-top:6px}
+h2{font:700 22px/1.2 "Noto Serif TC",serif;margin:28px 0 4px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2 small{font:500 14px "Noto Sans TC",sans-serif;color:var(--mute)}
+.day{display:grid;grid-template-columns:44px 74px minmax(0,1fr) 120px 110px;gap:10px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.day.rest{background:var(--rest);padding-inline:10px;border-radius:6px;border:0;margin:4px 0}
+.ck{width:28px;height:28px;accent-color:var(--done);margin:0 8px}
+.dt{font-weight:700;white-space:nowrap}.dt small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.rt{font-weight:500}.rt small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.pl{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}.pl small{display:block;color:var(--mute);font-size:13px}
+.hard{color:var(--pink);font-weight:700}
+.act{display:flex;align-items:center;gap:6px}
+.act input{width:76px;font:16px "Noto Sans TC",sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.act span{font-size:13px;color:var(--mute)}
+.day.isdone .rt{color:var(--done)}
+.note{grid-column:3/-1}
+.note input{width:100%;font:16px "Noto Sans TC",sans-serif;padding:6px 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink)}
+.note input:focus,.note input:hover{border-color:var(--line);background:var(--card)}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:640px){.day{grid-template-columns:40px minmax(0,1fr) auto}.dt{grid-column:2}.pl{grid-column:3;grid-row:1}.rt{grid-column:2/-1}.act{grid-column:2/-1}.note{grid-column:2/-1}.ck{margin:0}.fig{height:170px}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>九州單車 2027 春</h1>
+      <p class="sub">福岡進出 · 島波 · 四國西岸 · 九州一圈　3/31–4/30</p>
+    </div>
+    <div class="tally">
+      <div><b id="tKm">0 / 1,466</b><span>已騎 km</span></div>
+      <div><b id="tUp">0 / 11,870</b><span>已爬升 m</span></div>
+      <div><b id="tDay">0 / 25</b><span>騎行日</span></div>
+    </div>
+  </div>
+  <div class="fig" id="fig"></div>
+  <div class="legend"><span><i style="background:var(--sea)"></i>本州・瀨戶內</span><span><i style="background:#c9a227"></i>四國</span><span><i style="background:var(--pink)"></i>九州</span><span><i style="background:var(--done)"></i>已完成</span><span>寬＝距離，高＝爬升</span></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="status" id="status">載入中…</div>
+  <div id="list"></div>
+</div></main>
+
+<footer class="band"><div class="wrap">路線里程與爬升以 NAVITIME 自行車導航為主（熊本市區 → 熊本港 14 km 為 BRouter 估算）。渡輪班次、單車費用與櫻島噴火警戒等級出發前再確認。打勾與實際里程只有你自己看得到。</div></footer>
+
+<script>
+{
+const D=[
+[1,'3/31','三','福岡機場 → 下關','',87.2,361,'h'],
+[2,'4/1','四','下關 → 防府','',77.1,396,'h'],
+[3,'4/2','五','防府 → 柳井','沿海',66.6,279,'h'],
+[4,'4/3','六','柳井 → 岩國錦帶橋 → 廣島','',72.3,401,'h'],
+[5,'4/4','日','休息・廣島','宮島或吳',0,0,'r'],
+[6,'4/5','一','廣島 → 竹原','內陸高原',55.8,421,'h'],
+[7,'4/6','二','竹原 → 尾道 → 瀨戶田','島波前半',59.9,461,'h'],
+[8,'4/7','三','瀨戶田 → 今治 → 道後','島波後半',84.2,516,'s'],
+[9,'4/8','四','休息・道後','',0,0,'r'],
+[10,'4/9','五','道後 → 雙海 → 八幡濱','渡輪 → 別府',68.1,401,'s'],
+[11,'4/10','六','別府 → 湯布院','短但最陡',23.1,764,'k'],
+[12,'4/11','日','湯布院 → 水分峠 → 飯田高原（田野）','住飯田高原 Guesthouse；晚餐先備',23.8,636,'k'],
+[13,'4/12','一','飯田高原 → 牧ノ戸峠 → 阿蘇站','前 10 km 爬到峠頂，之後下坡',41.9,614,'k'],
+[14,'4/13','二','阿蘇站 → 南阿蘇（吉田）','住ペンション のんびりパパ（單人方案，附早晚餐）；順路白川水源',30.9,387,'k'],
+[15,'4/14','三','南阿蘇 → 高森 → 高千穗','經高森田樂午餐；出高森後 5 km 爬坡，之後緩下；夜神樂 20:00',33.3,510,'k'],
+[16,'4/15','四','高千穗 → 日向','幾乎一路下坡',64.5,532,'k'],
+[17,'4/16','五','日向 → 宮崎','日向灘海岸',67,326,'k'],
+[18,'4/17','六','休息・宮崎','',0,0,'r'],
+[19,'4/18','日','宮崎 → 青島 → 鵜戶神宮 → 串間','',78.3,556,'k'],
+[20,'4/19','一','串間 → 志布志 → 垂水','渡輪 → 鹿兒島',65.3,543,'k'],
+[21,'4/20','二','櫻島環島一周','確認噴火警戒',36.5,496,'k'],
+[22,'4/21','三','鹿兒島 → 川內','',44.2,501,'k'],
+[23,'4/22','四','川內 → 阿久根 → 出水 → 水俁','',68.9,387,'k'],
+[24,'4/23','五','水俁 → 八代 → 熊本','',87.4,509,'k'],
+[25,'4/24','六','休息・熊本','熊本城',0,0,'r'],
+[26,'4/25','日','熊本港 → 島原 → 雲仙','渡輪；島原起爬 19 km；住大江戶溫泉物語 雲仙東洋館（2 食自助餐，早鳥 45 天）',32.8,767,'k'],
+[27,'4/26','一','雲仙 → 長崎','前 10 km 下坡',58.2,282,'k'],
+[28,'4/27','二','休息・長崎','',0,0,'r'],
+[29,'4/28','三','長崎 → 大村 → 嬉野','',65.3,642,'k'],
+[30,'4/29','四','嬉野 → 佐賀 → 小郡','還車',72.9,182,'k'],
+[31,'4/30','五','預備日','',0,0,'r']];
+const WEEKS=[[1,7],[8,14],[15,21],[22,28],[29,31]];
+const COL={h:'var(--sea)',s:'#c9a227',k:'var(--pink)'};
+const st={};let db=null,uid=null;
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{Object.assign(st,JSON.parse(localStorage.getItem('ky27')||'{}'))}catch(e){}}
+function saveLocal(){try{localStorage.setItem('ky27',JSON.stringify(st))}catch(e){}}
+function rideKm(d){const s=st[d[0]];if(!s||!s.done)return 0;return s.km>0?s.km:d[5]}
+function tallies(){const rides=D.filter(d=>d[5]>0);let km=0,up=0,n=0;rides.forEach(d=>{const s=st[d[0]];if(s&&s.done){n++;km+=rideKm(d);up+=d[6]}});$('tKm').textContent=fmt(km)+' / 1,466';$('tUp').textContent=fmt(up)+' / 11,870';$('tDay').textContent=n+' / 25'}
+const fig=$('fig');
+function draw(){const W=fig.clientWidth,H=fig.clientHeight,top=22,bot=26,maxUp=1300;const rides=D.filter(d=>d[5]>0);const tot=rides.reduce((a,d)=>a+d[5],0);const gap=W<520?1:2;const scale=(W-gap*rides.length)/tot;let x=0,s='';
+s+=`<line x1="0" x2="${W}" y1="${H-bot}" y2="${H-bot}" stroke="var(--line)"/>`;
+[500,1000].forEach(v=>{const y=H-bot-(H-top-bot)*v/maxUp;s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${W-2}" y="${y-4}" text-anchor="end" font-size="12" fill="var(--mute)">${v} m</text>`});
+rides.forEach((d,i)=>{const w=d[5]*scale,h=Math.max(4,(H-top-bot)*d[6]/maxUp),y=H-bot-h,done=st[d[0]]&&st[d[0]].done;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${done?'var(--done)':COL[d[7]]}" opacity="${done?1:.82}"><title>Day ${d[0]} ${esc(d[3])}  ${d[5]} km / ${d[6]} m</title></rect>`;
+if(d[6]>=900)s+=`<text x="${x+w/2}" y="${y-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${W<520?'':'高千穗'}</text>`;
+if(i%(W<520?6:3)==0)s+=`<text x="${x+2}" y="${H-8}" font-size="12" fill="var(--mute)">${d[1]}</text>`;x+=w+gap});
+fig.innerHTML=`<svg role="img" aria-label="每日距離與爬升">${s}</svg>`}
+function row(d){const [n,dt,wd,rt,sub,km,up,reg]=d;const s=st[n]||{};if(reg==='r')return `<div class="day rest${s.done?' isdone':''}"><input type="checkbox" class="ck" data-n="${n}" ${s.done?'checked':''} aria-label="Day ${n}"><div class="dt">${dt}<small>週${wd}</small></div><div class="rt">${rt}${sub?`<small>${sub}</small>`:''}</div><div></div><div></div></div>`;
+return `<div class="day${s.done?' isdone':''}"><input type="checkbox" class="ck" data-n="${n}" ${s.done?'checked':''} aria-label="Day ${n} 完成"><div class="dt">Day ${n}<small>${dt}（${wd}）</small></div><div class="rt">${rt}${sub?`<small>${sub}</small>`:''}</div><div class="pl">${km} km<small class="${up>=900?'hard':''}">↑ ${fmt(up)} m</small></div><div class="act"><input inputmode="decimal" id="km${n}" data-k="${n}" placeholder="實際" value="${s.km>0?esc(s.km):''}"><span>km</span></div><div class="note"><input id="nt${n}" data-t="${n}" placeholder="備註（住宿、天氣、心得）" value="${esc(s.note||'')}"></div></div>`}
+function render(){$('list').innerHTML=WEEKS.map(([a,b],i)=>{const ds=D.filter(d=>d[0]>=a&&d[0]<=b);const km=ds.reduce((x,d)=>x+d[5],0),up=ds.reduce((x,d)=>x+d[6],0);return `<h2>第 ${i+1} 週 <small>${ds[0][1]}–${ds[ds.length-1][1]}　${fmt(km)} km · ↑ ${fmt(up)} m</small></h2>`+ds.map(row).join('')}).join('');tallies();draw()}
+async function put(n){saveLocal();if(!db||!uid)return;try{await db.collection('data/users/'+uid).doc('d'+n).set(st[n])}catch(e){$('status').textContent='同步失敗，已先存在這台裝置。'}}
+$('list').addEventListener('change',e=>{const t=e.target;if(t.dataset.n){const n=+t.dataset.n;st[n]={...(st[n]||{}),done:t.checked};render();put(n)}else if(t.dataset.k){const n=+t.dataset.k;const v=parseFloat(t.value);st[n]={...(st[n]||{}),km:v>0?v:0};if(v>0)st[n].done=true;render();put(n)}else if(t.dataset.t){const n=+t.dataset.t;st[n]={...(st[n]||{}),note:t.value.slice(0,200)};put(n)}});
+load();render();new ResizeObserver(draw).observe(fig);
+$('status').textContent='進度存在這台裝置；登入 claude.ai 開啟時會同步到你的帳號。';
+(async()=>{try{if(!window.claude?.use)return;const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;db=d;uid=id;
+const timer=setTimeout(()=>{$('status').textContent='同步較慢，先顯示這台裝置的紀錄。'},10000);
+const snap=await db.collection('data/users/'+uid).get();clearTimeout(timer);
+if(snap.docs.length){snap.docs.forEach(x=>{const n=+x.id.slice(1);if(n)st[n]=x.data()});saveLocal();render()}
+else{for(const n of Object.keys(st)){await db.collection('data/users/'+uid).doc('d'+n).set(st[n])}}
+$('status').textContent='已同步到你的帳號，換手機或電腦打開也看得到。'}catch(e){$('status').textContent='同步暫時不可用，進度先存在這台裝置。'}})();
+}
+</script>
