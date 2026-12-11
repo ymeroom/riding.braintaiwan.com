@@ -17,17 +17,22 @@
 | 檔案 | 內容 |
 |---|---|
 | `kyushu2027/data/days.json` | 每日行程的**唯一正本**：日期、路段、備註、里程、爬升、途經點、住宿。 |
-| `kyushu2027/data/places.json` | 地名的日文、羅馬拼音、地圖查詢字串。 |
+| `kyushu2027/data/places.json` | 地名的日文、羅馬拼音、地圖查詢字串、座標。 |
+| `kyushu2027/data/legs.json` | 路線地圖的例外：哪幾天有渡輪、要換 BRouter 路線偏好、要多加經過點。沒列的天就照途經點畫。 |
+| `kyushu2027/data/map.json` | 路線地圖的線和海岸線，由 `map_data.py` 產生，**不要手改**。 |
 | `kyushu2027/` 其他頁面 | 由程式產生，**不要手改**。 |
 | `scripts_trip/build.py` | 產生網站。 |
+| `scripts_trip/map_data.py` | 途經點有改時，重新抓那幾天的路線（要連網路）。 |
+| `scripts_trip/route_map.py` | 畫首頁的路線地圖，由 `build.py` 呼叫。 |
 | `scripts_trip/check.py` | 推上 GitHub 前的檢查，任何一項不過就不要推。 |
 
 改行程的步驟：
 
-1. 改 `kyushu2027/data/days.json`
-2. `python scripts_trip/build.py kyushu2027`
-3. `python scripts_trip/check.py kyushu2027`
-4. 把 `python scripts_trip/build.py kyushu2027 --checklist` 印出的內容，同步到 claude.ai 勾選頁的 `const D=[...]`；總里程或爬升有變時，頁首總計也要改。勾選頁的網址在 `kyushu2027/data/trip.json`。
+1. 改 `kyushu2027/data/days.json`（新地名要加進 `places.json`，含座標）
+2. 途經點有改時：`python scripts_trip/map_data.py kyushu2027`
+3. `python scripts_trip/build.py kyushu2027`
+4. `python scripts_trip/check.py kyushu2027`
+5. 把 `python scripts_trip/build.py kyushu2027 --checklist` 印出的內容，同步到 claude.ai 勾選頁的 `const D=[...]`；總里程或爬升有變時，頁首總計也要改。勾選頁的網址在 `kyushu2027/data/trip.json`。
 
 ## 大方向（已定案）
 

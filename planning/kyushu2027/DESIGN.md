@@ -24,6 +24,9 @@ kyushu2027/            網站（程式產生，不手改）
   data/                資料，唯一可以手改的地方
     trip.json          出發日、天數、站名
     days.json          每日行程
+    places.json        地名、羅馬拼音、座標
+    legs.json          路線地圖的例外（渡輪、路線偏好）
+    map.json           路線地圖的線和海岸線（map_data.py 產生）
     gpx/dayN.gpx       路線軌跡
     bailout.json       撤退車站
     support.json       單車店、醫院
@@ -31,6 +34,8 @@ kyushu2027/            網站（程式產生，不手改）
     weather.json       氣象廳週間預報、穿搭
     actual.json        實騎紀錄
 scripts_trip/build.py  產生網站：python scripts_trip/build.py kyushu2027
+scripts_trip/map_data.py   抓路線和海岸線，只有這支會連網路
+scripts_trip/route_map.py  畫總覽的路線地圖
 scripts_trip/check.py  檢查
 planning/kyushu2027/   交班單和這份設計文件
 ```
@@ -50,7 +55,7 @@ planning/kyushu2027/   交班單和這份設計文件
 
 | 頁面 | 內容 |
 |---|---|
-| 總覽 | 總里程和爬升、每週統計、31 天列表、勾選頁連結 |
+| 總覽 | 總里程和爬升、路線地圖（可按週放大，點號碼進每日頁）、每週統計、31 天列表、勾選頁連結 |
 | 每日頁 | 天氣、路線途經點、吃飯、住宿、撤退車站、單車店和醫院、緊急電話、實騎紀錄 |
 | 今日 | 依日本時間打開當天；出發前顯示 Day 1，結束後顯示 Day 31 |
 | 雷達 | RainViewer 雨雲圖，加上櫻島和阿蘇的火山警戒連結 |
@@ -70,6 +75,8 @@ planning/kyushu2027/   交班單和這份設計文件
 ## 5. 路線軌跡
 
 - 用 BRouter 產生，途經點照 NAVITIME 的路線設定。
+- 總覽的路線地圖已先做（2026-12-11），用的是簡化過的線；找沿線車站要用的完整 GPX 留在第 2 階段。
+- 底圖是國土數值情報（行政區域資料），必須在頁面註明出處；路線要註明 OpenStreetMap。
 - 網頁上的里程和爬升一律用 `days.json` 的 NAVITIME 數字，軌跡只用來畫地圖、找沿線車站。
 - 途經點的里程按比例換算，讓終點等於 NAVITIME 里程。
 - 軌跡長度和 NAVITIME 差超過 20% 的天列成清單，給使用者看地圖確認。門檻訂 20%，是因為交班單記錄兩者平常就差約 16%。

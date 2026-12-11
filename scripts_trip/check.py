@@ -7,6 +7,7 @@ from datetime import date, timedelta
 from html.parser import HTMLParser
 
 from build import REPO, Trip, daily_page, index_page, is_ride, today_page
+from map_data import plan_of
 
 LIMIT_MB = 150
 PRIVATE = {
@@ -55,6 +56,14 @@ def check_generated(t):
             yield f"daily/{f.name}: left over page"
 
 
+def check_map(t):
+    """The route map draws today's itinerary: a day whose stops changed needs its line fetched again."""
+    have = t.map["days"] if t.map else {}
+    for d in filter(is_ride, t.days):
+        if have.get(str(d["day"]), {}).get("plan") != plan_of(t, d):
+            yield f'day {d["day"]}: the line on the map is missing or out of date, run map_data.py'
+
+
 def check_links(t):
     for f in t.root.rglob("*.html"):
         p = Links()
@@ -98,7 +107,7 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     t = Trip(sys.argv[1])
     bad = 0
-    for c in (check_days, check_generated, check_links, check_private, check_size, check_scope):
+    for c in (check_days, check_map, check_generated, check_links, check_private, check_size, check_scope):
         errs = list(c(t))
         bad += len(errs)
         print(("FAIL " if errs else "ok   ") + c.__name__, *errs, sep="\n       " if errs else "")

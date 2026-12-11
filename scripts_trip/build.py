@@ -14,6 +14,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
+import route_map
+
 REPO = Path(__file__).resolve().parents[1]
 E = html.escape
 WEEKDAY = "一二三四五六日"
@@ -28,6 +30,8 @@ class Trip:
         self.days = self.load("days")
         self.places = self.load("places")
         self.emergency = self.load("emergency")
+        self.legs = self.load("legs")
+        self.map = self.load("map") if (self.root / "data" / "map.json").exists() else None
 
     def load(self, name):
         return json.loads((self.root / "data" / f"{name}.json").read_text(encoding="utf-8"))
@@ -115,13 +119,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offs
 """
 
 
-def shell(title, desc, body):
+def shell(title, desc, body, css=""):
     return f"""<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<style>{CSS}</style></head><body>
+<style>{CSS}{css}</style></head><body>
 {body}
 </body></html>
 """
@@ -183,7 +187,7 @@ def index_page(t):
             f'<div><b>{len(rides)}</b><span>騎行日／共 {len(t.days)} 天</span></div></div></header>\n'
             f'<nav class="links"><a class="main" href="today/">今日重點</a>'
             f'<a href="{E(t.meta["checklist"])}" target="_blank" rel="noopener">勾選頁（本人用）</a></nav>\n'
-            '<div class="key">' + "".join(f'<span><i style="background:var(--{k})"></i>{v}</span>' for k, v in REGION.items()) + "</div>\n")
+            + (route_map.section(t, weeks, md, totals, REGION) if t.map else ""))
     for i, w in enumerate(weeks(t.days), 1):
         k, u = totals(w)
         rows = ""
@@ -192,11 +196,11 @@ def index_page(t):
             note = "　".join(x for x in (d["note"], "里程待重查" if d.get("recheck") else "") if x)
             rows += (f'<li><a href="daily/day{d["day"]}.html" style="--c:var(--{d["region"]})"><span class="n">Day {d["day"]}<small>{md(d)}（{weekday(d)}）</small></span>'
                      f'<span class="r">{E(d["route"])}{f"<small>{E(note)}</small>" if note else ""}</span><span class="q">{q}</span></a></li>')
-        body += (f'<section><h2>第 {i} 週 <small>{md(w[0])}–{md(w[-1])}・{k:,} km・爬升 {u:,} m</small></h2><ol class="days">{rows}</ol></section>\n')
+        body += (f'<section id="week{i}"><h2>第 {i} 週 <small>{md(w[0])}–{md(w[-1])}・{k:,} km・爬升 {u:,} m</small></h2><ol class="days">{rows}</ol></section>\n')
     recheck = "、".join(str(d["day"]) for d in t.days if d.get("recheck"))
     src = t.meta["source"] + (f"（Day {recheck} 除外，待重查）" if recheck else "")
     body += (f'<p class="meta">{E(src)}。</p>\n<footer class="links"><a href="../index.html">2026 東京單車旅行</a></footer></main>')
-    return shell(t.meta["title"], f'{t.meta["title"]}：{t.meta["subtitle"]}，{len(t.days)} 天 {km:,} km', body)
+    return shell(t.meta["title"], f'{t.meta["title"]}：{t.meta["subtitle"]}，{len(t.days)} 天 {km:,} km', body, route_map.CSS)
 
 
 def today_page(t):
