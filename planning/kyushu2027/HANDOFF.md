@@ -7,15 +7,27 @@
 - 用繁體中文回報；出現日文時一併附羅馬拼音（romaji）。
 - repo 是公開的：**不要寫入個人資料**（Email、航班號、訂房代號、手機、護照等）。住宿只寫館名。
 - 不要推薦購買新衣物（使用者衣物已備齊）。
-- 這個資料夾跟 2026 東京網站無關，**不要跑 `scripts_v2/build_site.py`**，也不要動根目錄的 `index.html`。
+- 九州站和根目錄的 2026 東京站互相獨立，**不要跑 `scripts_v2/build_site.py`**，也不要動根目錄的 `index.html`（只有「其他旅程」連結例外）。
 - 使用者的選路偏好（2026 東京實測）：避長隧道、可接受多爬一點；趕時間時平日早上走主幹道也 OK。兩案都列出讓使用者選。
 
 ## 檔案
 
+網站在 `kyushu2027/`，發布到 https://riding.braintaiwan.com/kyushu2027/ 。設計和分階段計畫見 [DESIGN.md](DESIGN.md)。
+
 | 檔案 | 內容 |
 |---|---|
-| `days.json` | 31 天行程：day、date、weekday、route、note、km、climb_m、region。**以這份為準**。 |
-| `plan.html` | 可勾選的行程頁（每天完成、實騎 km、備註）。原版發布在 claude.ai artifact；離線開啟時存在瀏覽器 localStorage（key `ky27`）。改 `days.json` 後要同步改這頁的 `const D=[...]`（列格式 `[n,date,weekday,route,note,km,climb,region]`，region：h 本州、s 四國、k 九州、r 休息）以及頁首總計字串。 |
+| `kyushu2027/data/days.json` | 每日行程的**唯一正本**：日期、路段、備註、里程、爬升、途經點、住宿。 |
+| `kyushu2027/data/places.json` | 地名的日文、羅馬拼音、地圖查詢字串。 |
+| `kyushu2027/` 其他頁面 | 由程式產生，**不要手改**。 |
+| `scripts_trip/build.py` | 產生網站。 |
+| `scripts_trip/check.py` | 推上 GitHub 前的檢查，任何一項不過就不要推。 |
+
+改行程的步驟：
+
+1. 改 `kyushu2027/data/days.json`
+2. `python scripts_trip/build.py kyushu2027`
+3. `python scripts_trip/check.py kyushu2027`
+4. 把 `python scripts_trip/build.py kyushu2027 --checklist` 印出的內容，同步到 claude.ai 勾選頁的 `const D=[...]`；總里程或爬升有變時，頁首總計也要改。勾選頁的網址在 `kyushu2027/data/trip.json`。
 
 ## 大方向（已定案）
 
@@ -70,17 +82,10 @@
 
 ## 待辦
 
-1. Day 14／15 用 NAVITIME 重查後更新 `days.json`、`plan.html`、總計與週統計。
+1. Day 14／15 用 NAVITIME 重查後更新 `days.json`（連同 `recheck` 欄位一起拿掉），總計與週統計由程式算。
 2. 其餘 26 晚住宿（優先：Day 11 湯布院、Day 15 高千穗、Day 19 串間、Day 23 水俁）。
 3. 租車店與還車點、車種、後貨架、道路救援（2026 東京參考：19 天租金 ¥30,000＋貨架 ¥2,000＋救援 ¥1,650）。
 4. 渡輪班次與能否帶車：八幡濱→別府、垂水→鹿兒島、熊本港→島原。
 5. 每日撤退方案（最近 JR 站、可帶輪行袋與否）。
 6. 4 月天氣與花期（櫻花大約 3 月底～4 月上旬）。
 7. 訓練：目標每週 300 km、單日最大爬升 900 m（17 週週曆另有 artifact）。
-
-## 換算新總計的方法
-
-```bash
-python3 -c "import json;d=json.load(open('planning/kyushu2027/days.json'));print(round(sum(x['km'] for x in d)),sum(x['climb_m'] for x in d))"
-```
-週的切法：Day 1–7、8–14、15–21、22–28、29–31。

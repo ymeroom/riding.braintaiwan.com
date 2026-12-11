@@ -1,0 +1,13 @@
+{
+ "title": "九州單車 2027 春",
+ "subtitle": "福岡進出 · 島波 · 四國西岸 · 九州一圈",
+ "start": "2027-03-31",
+ "days": 31,
+ "source": "里程與爬升是 NAVITIME 自行車導航查的數字",
+ "checklist": "https://claude.ai/artifact/2ZyFEADnM2RRGar6khRQyK",
+ "bike_phrase": {
+  "ja": "自転車で行きます。屋根のある場所に置かせていただけますか。",
+  "romaji": "Jitensha de ikimasu. Yane no aru basho ni okasete itadakemasu ka.",
+  "zh": "我會騎單車過去，可以讓我停在有屋簷的地方嗎？"
+ }
+}

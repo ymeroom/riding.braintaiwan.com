@@ -1,0 +1,237 @@
+{
+ "福岡機場": {
+  "ja": "福岡空港",
+  "romaji": "Fukuoka Kūkō",
+  "query": "福岡空港"
+ },
+ "下關": {
+  "ja": "下関",
+  "romaji": "Shimonoseki",
+  "query": "下関駅 山口県"
+ },
+ "防府": {
+  "ja": "防府",
+  "romaji": "Hōfu",
+  "query": "防府駅 山口県"
+ },
+ "柳井": {
+  "ja": "柳井",
+  "romaji": "Yanai",
+  "query": "柳井駅 山口県"
+ },
+ "岩國錦帶橋": {
+  "ja": "岩国 錦帯橋",
+  "romaji": "Iwakuni Kintaikyō",
+  "query": "錦帯橋 山口県"
+ },
+ "廣島": {
+  "ja": "広島",
+  "romaji": "Hiroshima",
+  "query": "広島駅 広島県"
+ },
+ "竹原": {
+  "ja": "竹原",
+  "romaji": "Takehara",
+  "query": "竹原駅 広島県"
+ },
+ "尾道": {
+  "ja": "尾道",
+  "romaji": "Onomichi",
+  "query": "尾道駅 広島県"
+ },
+ "瀨戶田": {
+  "ja": "瀬戸田",
+  "romaji": "Setoda",
+  "query": "瀬戸田港 広島県"
+ },
+ "今治": {
+  "ja": "今治",
+  "romaji": "Imabari",
+  "query": "今治駅 愛媛県"
+ },
+ "道後": {
+  "ja": "道後",
+  "romaji": "Dōgo",
+  "query": "道後温泉 愛媛県"
+ },
+ "雙海": {
+  "ja": "双海",
+  "romaji": "Futami",
+  "query": "下灘駅 愛媛県"
+ },
+ "八幡濱": {
+  "ja": "八幡浜",
+  "romaji": "Yawatahama",
+  "query": "八幡浜港フェリーターミナル 愛媛県"
+ },
+ "別府": {
+  "ja": "別府",
+  "romaji": "Beppu",
+  "query": "別府駅 大分県"
+ },
+ "湯布院": {
+  "ja": "湯布院",
+  "romaji": "Yufuin",
+  "query": "由布院駅 大分県"
+ },
+ "水分峠": {
+  "ja": "水分峠",
+  "romaji": "Mizuwake-tōge",
+  "query": "水分峠 大分県"
+ },
+ "飯田高原（田野）": {
+  "ja": "飯田高原",
+  "romaji": "Handa Kōgen",
+  "query": "飯田高原 大分県九重町田野"
+ },
+ "飯田高原": {
+  "ja": "飯田高原",
+  "romaji": "Handa Kōgen",
+  "query": "飯田高原 大分県九重町田野"
+ },
+ "牧ノ戸峠": {
+  "ja": "牧ノ戸峠",
+  "romaji": "Makinoto-tōge",
+  "query": "牧ノ戸峠 大分県"
+ },
+ "阿蘇站": {
+  "ja": "阿蘇駅",
+  "romaji": "Aso-eki",
+  "query": "阿蘇駅 熊本県"
+ },
+ "南阿蘇（吉田）": {
+  "ja": "南阿蘇 吉田",
+  "romaji": "Minamiaso Yoshida",
+  "query": "熊本県南阿蘇村吉田"
+ },
+ "南阿蘇": {
+  "ja": "南阿蘇",
+  "romaji": "Minamiaso",
+  "query": "熊本県南阿蘇村吉田"
+ },
+ "高森": {
+  "ja": "高森",
+  "romaji": "Takamori",
+  "query": "高森駅 熊本県"
+ },
+ "高千穗": {
+  "ja": "高千穂",
+  "romaji": "Takachiho",
+  "query": "高千穂町 宮崎県"
+ },
+ "日向": {
+  "ja": "日向",
+  "romaji": "Hyūga",
+  "query": "日向市駅 宮崎県"
+ },
+ "宮崎": {
+  "ja": "宮崎",
+  "romaji": "Miyazaki",
+  "query": "宮崎駅 宮崎県"
+ },
+ "青島": {
+  "ja": "青島",
+  "romaji": "Aoshima",
+  "query": "青島駅 宮崎県"
+ },
+ "鵜戶神宮": {
+  "ja": "鵜戸神宮",
+  "romaji": "Udo Jingū",
+  "query": "鵜戸神宮 宮崎県"
+ },
+ "串間": {
+  "ja": "串間",
+  "romaji": "Kushima",
+  "query": "串間駅 宮崎県"
+ },
+ "志布志": {
+  "ja": "志布志",
+  "romaji": "Shibushi",
+  "query": "志布志駅 鹿児島県"
+ },
+ "垂水": {
+  "ja": "垂水",
+  "romaji": "Tarumizu",
+  "query": "垂水港 鹿児島県"
+ },
+ "鹿兒島": {
+  "ja": "鹿児島",
+  "romaji": "Kagoshima",
+  "query": "鹿児島中央駅"
+ },
+ "櫻島": {
+  "ja": "桜島",
+  "romaji": "Sakurajima",
+  "query": "桜島港フェリーターミナル 鹿児島県"
+ },
+ "川內": {
+  "ja": "川内",
+  "romaji": "Sendai",
+  "query": "川内駅 鹿児島県"
+ },
+ "阿久根": {
+  "ja": "阿久根",
+  "romaji": "Akune",
+  "query": "阿久根駅 鹿児島県"
+ },
+ "出水": {
+  "ja": "出水",
+  "romaji": "Izumi",
+  "query": "出水駅 鹿児島県"
+ },
+ "水俁": {
+  "ja": "水俣",
+  "romaji": "Minamata",
+  "query": "水俣駅 熊本県"
+ },
+ "八代": {
+  "ja": "八代",
+  "romaji": "Yatsushiro",
+  "query": "八代駅 熊本県"
+ },
+ "熊本": {
+  "ja": "熊本",
+  "romaji": "Kumamoto",
+  "query": "熊本駅 熊本県"
+ },
+ "熊本港": {
+  "ja": "熊本港",
+  "romaji": "Kumamoto-kō",
+  "query": "熊本港フェリーターミナル 熊本県"
+ },
+ "島原": {
+  "ja": "島原",
+  "romaji": "Shimabara",
+  "query": "島原港 長崎県"
+ },
+ "雲仙": {
+  "ja": "雲仙",
+  "romaji": "Unzen",
+  "query": "雲仙温泉 長崎県"
+ },
+ "長崎": {
+  "ja": "長崎",
+  "romaji": "Nagasaki",
+  "query": "長崎駅 長崎県"
+ },
+ "大村": {
+  "ja": "大村",
+  "romaji": "Ōmura",
+  "query": "大村駅 長崎県"
+ },
+ "嬉野": {
+  "ja": "嬉野",
+  "romaji": "Ureshino",
+  "query": "嬉野温泉 佐賀県"
+ },
+ "佐賀": {
+  "ja": "佐賀",
+  "romaji": "Saga",
+  "query": "佐賀駅 佐賀県"
+ },
+ "小郡": {
+  "ja": "小郡",
+  "romaji": "Ogōri",
+  "query": "小郡駅 福岡県小郡市"
+ }
+}
