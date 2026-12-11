@@ -194,7 +194,7 @@ def index_page(t):
                      f'<span class="r">{E(d["route"])}{f"<small>{E(note)}</small>" if note else ""}</span><span class="q">{q}</span></a></li>')
         body += (f'<section><h2>第 {i} 週 <small>{md(w[0])}–{md(w[-1])}・{k:,} km・爬升 {u:,} m</small></h2><ol class="days">{rows}</ol></section>\n')
     recheck = "、".join(str(d["day"]) for d in t.days if d.get("recheck"))
-    src = t.meta["source"] + (f"，Day {recheck} 換了住宿地點，待重查" if recheck else "")
+    src = t.meta["source"] + (f"（Day {recheck} 除外，待重查）" if recheck else "")
     body += (f'<p class="meta">{E(src)}。</p>\n<footer class="links"><a href="../index.html">2026 東京單車旅行</a></footer></main>')
     return shell(t.meta["title"], f'{t.meta["title"]}：{t.meta["subtitle"]}，{len(t.days)} 天 {km:,} km', body)
 
