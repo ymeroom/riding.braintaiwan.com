@@ -15,7 +15,12 @@
   "prefectures": [
    "福岡県",
    "山口県"
-  ]
+  ],
+  "hotel": {
+   "name": "ヴィアイン下関〈維新の湯〉",
+   "romaji": "Via Inn Shimonoseki, Ishin no Yu",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 2,
@@ -32,7 +37,12 @@
   "stay": "防府",
   "prefectures": [
    "山口県"
-  ]
+  ],
+  "hotel": {
+   "name": "ホテル・アルファーワン防府",
+   "romaji": "Hotel Alpha-One Hōfu",
+   "note": "已選，還沒訂；附早餐"
+  }
  },
  {
   "day": 3,
@@ -49,7 +59,12 @@
   "stay": "柳井",
   "prefectures": [
    "山口県"
-  ]
+  ],
+  "hotel": {
+   "name": "HOTEL R9 The Yard 柳井",
+   "romaji": "Hotel R9 The Yard Yanai",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 4,
@@ -68,7 +83,12 @@
   "prefectures": [
    "山口県",
    "広島県"
-  ]
+  ],
+  "hotel": {
+   "name": "海田中央ホテル",
+   "romaji": "Kaita Chūō Hoteru",
+   "note": "已選，還沒訂；不附餐；在廣島市東邊的海田町"
+  }
  },
  {
   "day": 5,
@@ -82,7 +102,12 @@
   "stay": "廣島",
   "prefectures": [
    "広島県"
-  ]
+  ],
+  "hotel": {
+   "name": "海田中央ホテル",
+   "romaji": "Kaita Chūō Hoteru",
+   "note": "已選，還沒訂；不附餐；在廣島市東邊的海田町"
+  }
  },
  {
   "day": 6,
@@ -99,7 +124,12 @@
   "stay": "竹原",
   "prefectures": [
    "広島県"
-  ]
+  ],
+  "hotel": {
+   "name": "グリーンスカイホテル竹原",
+   "romaji": "Green Sky Hotel Takehara",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 7,
@@ -117,7 +147,12 @@
   "stay": "瀨戶田",
   "prefectures": [
    "広島県"
-  ]
+  ],
+  "hotel": {
+   "name": "サイクルゲストハウス汐風",
+   "romaji": "Cycle Guesthouse Shiokaze",
+   "note": "已選，還沒訂；不附餐；單車可以進房間"
+  }
  },
  {
   "day": 8,
@@ -136,7 +171,12 @@
   "prefectures": [
    "広島県",
    "愛媛県"
-  ]
+  ],
+  "hotel": {
+   "name": "スーパーホテル松山",
+   "romaji": "Super Hotel Matsuyama",
+   "note": "已選，還沒訂；附早餐；在松山市區"
+  }
  },
  {
   "day": 9,
@@ -150,7 +190,12 @@
   "stay": "道後",
   "prefectures": [
    "愛媛県"
-  ]
+  ],
+  "hotel": {
+   "name": "スーパーホテル松山",
+   "romaji": "Super Hotel Matsuyama",
+   "note": "已選，還沒訂；附早餐；在松山市區"
+  }
  },
  {
   "day": 10,
@@ -169,7 +214,12 @@
   "prefectures": [
    "愛媛県",
    "大分県"
-  ]
+  ],
+  "hotel": {
+   "name": "別府ステーションホテル",
+   "romaji": "Beppu Station Hotel",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 11,
@@ -186,41 +236,47 @@
   "stay": "湯布院",
   "prefectures": [
    "大分県"
-  ]
+  ],
+  "hotel": {
+   "name": "お宿 小萩荘",
+   "romaji": "Oyado Kohagisō",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 12,
   "date": "2027-04-11",
   "region": "kyushu",
-  "route": "湯布院 → 水分峠 → 飯田高原（田野）",
-  "note": "住飯田高原 Guesthouse；晚餐先備",
-  "km": 23.8,
-  "climb_m": 636,
+  "route": "湯布院 → 水分峠 → 筋湯溫泉",
+  "note": "全程爬升最多的一天；旅館附晚餐",
+  "km": 33,
+  "climb_m": 880,
   "stops": [
    "湯布院",
    "水分峠",
-   "飯田高原（田野）"
+   "筋湯溫泉"
   ],
-  "stay": "飯田高原（田野）",
+  "stay": "筋湯溫泉",
   "hotel": {
-   "name": "飯田高原 Guesthouse",
-   "romaji": "Handa Kōgen Guesthouse",
-   "note": "15:00 入住；暖氣加價；晚餐要先備"
+   "name": "旅館かくおや",
+   "romaji": "Ryokan Kakuoya",
+   "note": "已選，還沒訂；單人方案附早晚餐；房間沒有浴室和廁所"
   },
   "prefectures": [
    "大分県"
-  ]
+  ],
+  "recheck": "改住筋湯溫泉，目前是 BRouter 估算，等 NAVITIME 查過再更新"
  },
  {
   "day": 13,
   "date": "2027-04-12",
   "region": "kyushu",
-  "route": "飯田高原 → 牧ノ戸峠 → 阿蘇站",
-  "note": "前 10 km 爬到峠頂，之後下坡",
-  "km": 41.9,
-  "climb_m": 614,
+  "route": "筋湯溫泉 → 牧ノ戸峠 → 阿蘇站",
+  "note": "先爬到峠頂，之後大多下坡",
+  "km": 37,
+  "climb_m": 480,
   "stops": [
-   "飯田高原",
+   "筋湯溫泉",
    "牧ノ戸峠",
    "阿蘇站"
   ],
@@ -228,7 +284,13 @@
   "prefectures": [
    "大分県",
    "熊本県"
-  ]
+  ],
+  "hotel": {
+   "name": "阿蘇び心",
+   "romaji": "Asobigokoro",
+   "note": "已選，還沒訂；不附餐；有屋內單車車庫"
+  },
+  "recheck": "改從筋湯溫泉出發，目前是 BRouter 估算，等 NAVITIME 查過再更新"
  },
  {
   "day": 14,
@@ -259,7 +321,7 @@
   "date": "2027-04-14",
   "region": "kyushu",
   "route": "南阿蘇 → 高森 → 高千穗",
-  "note": "經高森田樂午餐；出高森後 5 km 爬坡，之後緩下；夜神樂 20:00",
+  "note": "經高森田樂午餐；出高森後 5 km 爬坡，之後緩下；高千穗神社觀光神樂每晚 20:00（¥1,000）",
   "km": 33.3,
   "climb_m": 510,
   "stops": [
@@ -272,7 +334,12 @@
   "prefectures": [
    "熊本県",
    "宮崎県"
-  ]
+  ],
+  "hotel": {
+   "name": "ホテル高千穂",
+   "romaji": "Hotel Takachiho",
+   "note": "已選，還沒訂；附早餐；訂之前先問外牆整修"
+  }
  },
  {
   "day": 16,
@@ -289,7 +356,12 @@
   "stay": "日向",
   "prefectures": [
    "宮崎県"
-  ]
+  ],
+  "hotel": {
+   "name": "Pleasant日向",
+   "romaji": "Pleasant Hyūga",
+   "note": "已選，還沒訂；不附餐；在平岩"
+  }
  },
  {
   "day": 17,
@@ -306,7 +378,12 @@
   "stay": "宮崎",
   "prefectures": [
    "宮崎県"
-  ]
+  ],
+  "hotel": {
+   "name": "ホテルエリアワン宮崎",
+   "romaji": "Hotel Areaone Miyazaki",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 18,
@@ -320,7 +397,12 @@
   "stay": "宮崎",
   "prefectures": [
    "宮崎県"
-  ]
+  ],
+  "hotel": {
+   "name": "ホテルエリアワン宮崎",
+   "romaji": "Hotel Areaone Miyazaki",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 19,
@@ -339,7 +421,12 @@
   "stay": "串間",
   "prefectures": [
    "宮崎県"
-  ]
+  ],
+  "hotel": {
+   "name": "串間スマートホテル",
+   "romaji": "Kushima Smart Hotel",
+   "note": "已選，還沒訂；不附餐；沒有單車停車場，要先問能不能牽進房間"
+  }
  },
  {
   "day": 20,
@@ -358,7 +445,12 @@
   "prefectures": [
    "宮崎県",
    "鹿児島県"
-  ]
+  ],
+  "hotel": {
+   "name": "ホテル サンフレックス鹿児島",
+   "romaji": "Hotel Sunflex Kagoshima",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 21,
@@ -374,7 +466,12 @@
   "stay": "鹿兒島",
   "prefectures": [
    "鹿児島県"
-  ]
+  ],
+  "hotel": {
+   "name": "ホテル サンフレックス鹿児島",
+   "romaji": "Hotel Sunflex Kagoshima",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 22,
@@ -391,7 +488,12 @@
   "stay": "川內",
   "prefectures": [
    "鹿児島県"
-  ]
+  ],
+  "hotel": {
+   "name": "ビジネスホテル末広",
+   "romaji": "Business Hotel Suehiro",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 23,
@@ -411,7 +513,12 @@
   "prefectures": [
    "鹿児島県",
    "熊本県"
-  ]
+  ],
+  "hotel": {
+   "name": "スーパーホテル水俣",
+   "romaji": "Super Hotel Minamata",
+   "note": "已選，還沒訂；附早餐"
+  }
  },
  {
   "day": 24,
@@ -429,7 +536,12 @@
   "stay": "熊本",
   "prefectures": [
    "熊本県"
-  ]
+  ],
+  "hotel": {
+   "name": "HOTEL THE GATE KUMAMOTO",
+   "romaji": "Hotel The Gate Kumamoto",
+   "note": "已選，還沒訂；多人房床位；單車可以放大廳"
+  }
  },
  {
   "day": 25,
@@ -443,7 +555,12 @@
   "stay": "熊本",
   "prefectures": [
    "熊本県"
-  ]
+  ],
+  "hotel": {
+   "name": "HOTEL THE GATE KUMAMOTO",
+   "romaji": "Hotel The Gate Kumamoto",
+   "note": "已選，還沒訂；多人房床位；單車可以放大廳"
+  }
  },
  {
   "day": 26,
@@ -484,7 +601,12 @@
   "stay": "長崎",
   "prefectures": [
    "長崎県"
-  ]
+  ],
+  "hotel": {
+   "name": "ホテルクオーレ長崎駅前",
+   "romaji": "Hotel Cuore Nagasaki Ekimae",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 28,
@@ -498,7 +620,12 @@
   "stay": "長崎",
   "prefectures": [
    "長崎県"
-  ]
+  ],
+  "hotel": {
+   "name": "ホテルクオーレ長崎駅前",
+   "romaji": "Hotel Cuore Nagasaki Ekimae",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 29,
@@ -517,7 +644,12 @@
   "prefectures": [
    "長崎県",
    "佐賀県"
-  ]
+  ],
+  "hotel": {
+   "name": "嬉野温泉 ことぶき屋",
+   "romaji": "Ureshino Onsen Kotobukiya",
+   "note": "已選，還沒訂；不附餐"
+  }
  },
  {
   "day": 30,
@@ -536,7 +668,12 @@
   "prefectures": [
    "佐賀県",
    "福岡県"
-  ]
+  ],
+  "hotel": {
+   "name": "サンホテル鳥栖",
+   "romaji": "Sun Hotel Tosu",
+   "note": "已選，還沒訂；附早餐；在隔壁的鳥栖市"
+  }
  },
  {
   "day": 31,
