@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>十九日單車騎旅</title>
-<meta name="description" content="2026 年 11/13–12/1 東京、富士、伊豆 19 天單車旅行的紀念頁：實騎路線地圖、海拔剖面和每日相簿。">
+<meta name="description" content="2026 年 11/13–12/1 東京、富士、伊豆 19 天單車旅行的紀念頁：實騎路線地圖、海拔剖面、每日影片和相簿。">
 <link rel="canonical" href="https://riding.braintaiwan.com/fujiyama2026/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Noto+Sans+TC:wght@400;500;900&display=swap">
@@ -84,6 +84,34 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .w2{grid-column:span 2}
 .w2 .shot img{object-position:50% 20%;aspect-ratio:auto;height:calc((min(90vw,1240px) - 52px)/4.5)}
 .two{grid-template-columns:repeat(2,1fr)}
+.vid{background:var(--deep);color:#fff}
+.vid header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;margin-bottom:22px}
+.vid header p,.now p,.ep small{color:#d5e5f8}
+.stage{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:18px 32px;align-items:end;scroll-margin-top:16px}
+.scr{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
+.scr>button,.scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.scr img{width:100%;height:100%;object-fit:cover}
+.pl{position:absolute;left:50%;top:50%;width:78px;height:54px;margin:-27px 0 0 -39px;border-radius:14px;background:#d3105f;display:grid;place-items:center}
+.pl::after{content:"";border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff;margin-left:5px}
+.scr button:hover .pl{background:#f2277c}
+.now h3{font-size:22px;margin-top:4px}
+.now .n{color:var(--gink);font-size:20px}
+.now p{font-size:15px;margin-top:8px}
+.now .lk{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
+.now a,.now .lk button{color:#fff;font-weight:500;text-underline-offset:4px;text-decoration:underline;display:inline-block;padding:8px 0}
+.eps{display:grid;grid-template-columns:repeat(5,1fr);gap:20px 14px;margin-top:32px}
+.ep{display:flex;flex-direction:column;gap:6px;text-align:left;font-size:14px;line-height:1.45}
+.ep .im{position:relative;display:block;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#0a3263}
+.ep img{width:100%;height:100%;object-fit:cover}
+.ep:hover img{filter:brightness(1.1)}
+.ep .n{color:var(--gink);font-size:16px}
+.ep .soon{position:absolute;right:6px;top:6px;background:rgba(7,20,38,.86);color:#fff;padding:1px 8px;border-radius:3px;font-size:13px}
+.ep[aria-current=true] .im{outline:3px solid var(--gink);outline-offset:2px}
+.ep:disabled{cursor:default}
+.ep:disabled img{filter:grayscale(.6) brightness(.55)}
+.watch{align-self:flex-start;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.watch button{min-height:40px;padding:0 14px;border-radius:6px;background:#d3105f;color:#fff;font-size:15px;font-weight:500}
+.watch button:hover{background:#b40a4f}
 .end{background:var(--deep);color:#fff}
 .end .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:34px 60px;align-items:end}
 .end p{font-size:20px;line-height:1.75;font-weight:500;max-width:30em}
@@ -108,6 +136,8 @@ dialog img{width:100%;height:100%;object-fit:contain}
  .grid.lead>:first-child .shot img,.w2 .shot img{aspect-ratio:2/1;height:auto}
  .facts{grid-template-columns:repeat(2,1fr)}
  .end .wrap{grid-template-columns:1fr}
+ .stage{grid-template-columns:1fr}
+ .eps{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:600px){
  .grid,.card{grid-template-columns:1fr}
@@ -117,6 +147,7 @@ dialog img{width:100%;height:100%;object-fit:contain}
  .stats{gap:2px 20px}
  .prof .fig{height:230px}
  .end p{font-size:18px}
+ .eps{grid-template-columns:repeat(2,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -137,6 +168,11 @@ dialog img{width:100%;height:100%;object-fit:contain}
  <h2>前四天爬到海拔 1,010 公尺，第六天一口氣降回平地</h2>
  <div class="fig"><svg id="prof" role="img" aria-label="全程海拔剖面圖，橫軸為累計公里，最高點在第 4 天"></svg></div>
  <div class="facts" id="facts"></div>
+</div></section>
+<section class="band vid" id="vid"><div class="wrap">
+ <header><h2>19 天的影片</h2><p id="sched"></p></header>
+ <div class="stage" id="stage"><div class="scr" id="scr"></div><div class="now" id="now" aria-live="polite"></div></div>
+ <div class="eps" id="eps"></div>
 </div></section>
 <main id="book"></main>
 <footer class="band end"><div class="wrap">
@@ -233,7 +269,26 @@ const prof=()=>{
  (sm?[0,5,11,18]:[0,3,5,8,11,14,18]).map(i=>`<text x="${i===18?W:(x(st[i])+x(st[i+1]))/2}" y="${H-6}" text-anchor="${i===18?"end":"middle"}">第 ${i+1} 天</text>`).join("");
 };
 $("#facts").innerHTML=[["57.9 km","最長的一天，第 1 天"],["710 m","爬升最多，第 2 天"],["9.8 km","最短的一天，第 11 天看花火"],["38.2 km","平均每天"]].map(f=>`<div><b class="n">${f[0]}</b><span>${f[1]}</span></div>`).join("");
-const dayHTML=(i,w)=>{const d=DAYS[i],m=of(i+1).filter(p=>p[1]!==d[4]);return `<article class="day ${w?"w2":""}" id="day-${i+1}"><button class="shot" type="button" data-p="${d[4]}" aria-label="放大：${name(d[4])}"><img loading="lazy" src="img/${d[4]}${w?"L":"S"}.jpg" alt="${name(d[4])}"></button>${m.length?`<div class="th">${m.map(p=>`<button type="button" data-p="${p[1]}" aria-label="放大：${p[2]}"><img loading="lazy" src="img/${p[1]}S.jpg" alt="${p[2]}"></button>`).join("")}</div>`:""}<h3>第 ${i+1} 天 ${d[0]}</h3><p class="rt">${d[1]}</p><div class="meta"><span class="n">${d[2]} km</span><small>爬升 ${d[3]} m</small><small>${date(i)}</small></div><p class="s">${d[5]}</p></article>`};
+const PL="PLe1e6qbyA7RA",YT=id=>`https://www.youtube.com/watch?v=${id}&list=${PL}`;
+const V=[[1,"","G53BduhOwwI",1797048000,"從秋葉原騎單車出東京，57.9 公里到高尾山"],[2,"","2h4KKYYBRHU",1797134400,"騎單車翻過大垂水峠，到山裡看日本三奇橋「猿橋」"],[3,"","lLpxczc5jos",1797220800,"雨中騎到河口湖，走進紅葉回廊"],[4,"上集","tWBvdD0j4lw",1797307200,"河口湖晨騎，一路都是富士山和紅葉"],[4,"下集","IZ8Og9rDK3g",1797336000,"騎單車繞山中湖一圈，晚上吃餺飥鍋"],[5,"","sql3r9_dxxI",1797393600,"一天騎過富士山下四座湖，半路淋成落湯雞"],[6,"","kpFjaZ2uRkg",1797480000,"本栖湖日出後，從富士山腳一路下坡到富士市"],[7,"","mJEs9v9BUuc",1797566400,"看完紅富士，頂著強風騎過駿河灣"],[8,"","ZK0I_ASVTo0",1797652800,"騎單車到修善寺，走竹林、泡足湯"],[9,"","ricc5aWNn-k",1797739200,"翻過冷川峠騎到伊東，看夕陽染紅富士山"],[10,"","Rcx2yv-Abj8",1797825600,"排隊 90 分鐘上大室山，繞火山口走一圈"],[11,"","hhwDeIP2UgU",1797912000,"只騎 9.8 公里，在熱海看海上花火大會"],[12,"","VIt0a8abj5k",1797998400,"和雨雲賽跑，從熱海騎到湘南海岸"],[13,"","tVq9N3Nw-Ww",1798084800,"騎單車看江之島、鎌倉平交道和大佛，一路到橫濱"],[14,"","TDfK8chTKcA",1798171200,"從橫濱騎回東京，夜騎台場看彩虹大橋"],[15,"","cieVcZ1lkvg",1798257600,"東京單車咖啡之旅：一天三家，再騎去看銀杏"],[16,"","ikXISXfh-hM",1798344000,"雨停才出門，在水元公園遇到滿天晚霞"],[17,"","IWlr-SA8NeQ",1798430400,"水杉林的日出，再隔著海看迪士尼城堡"],[18,"","b3Dgj3VM0tk",1798516800,"東京銀杏騎一天，從東大、神宮外苑到六本木燈海"],[19,"","-rwK2gDR4r4",1798603200,"725 公里騎完了！最後一天回秋葉原還車"]],
+ FULL=[0,"全集","qEnNUMfEwpQ",1798718400,"19 日單車騎旅 全集，13 分鐘看完整趟"];
+const ALL=[...V,FULL],live=v=>v[2]&&Date.now()/1e3>=v[3];
+const when=s=>{const t=new Date((s+28800)*1e3),h=t.getUTCHours();return `${t.getUTCMonth()+1}/${t.getUTCDate()}（${wk[t.getUTCDay()]}）${h===12?"中午 12":h>12?"晚上 "+(h-12):"早上 "+h} 點`};
+const short=s=>{const t=new Date((s+28800)*1e3);return `${t.getUTCMonth()+1}/${t.getUTCDate()}`};
+const lab=v=>v[0]?`第 ${v[0]} 天${v[1]?" "+v[1]:""}`:"全集";
+let cv=[...V].reverse().find(live)||V[0];
+const screen=play=>{const v=cv;$("#scr").innerHTML=play?`<iframe src="https://www.youtube-nocookie.com/embed/${v[2]}?autoplay=1&rel=0&playsinline=1" title="${lab(v)}：${v[4]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<button type="button" aria-label="播放${lab(v)}：${v[4]}"><img src="https://i.ytimg.com/vi/${v[2]}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v[2]}/hqdefault.jpg'" alt=""><span class="pl"></span></button>`;
+ $("#now").innerHTML=`<span class="n">${lab(v)}</span><h3>${v[4]}</h3><p>${live(v)?(v[0]?`${date(v[0]-1)}，${DAYS[v[0]-1][1]}`:"五章、五首主題曲，從秋葉原出發到回秋葉原還車。"):`${when(v[3])}首播，先在 YouTube 設提醒。`}</p><div class="lk"><a href="${YT(v[2])}" target="_blank" rel="noopener">在 YouTube 看</a>${v===FULL?"":`<button type="button" data-v="${FULL[2]}">${live(FULL)?"看全集":"全集 12/31 首播"}</button>`}</div>`;
+ document.querySelectorAll(".ep").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v[2]))};
+const playV=(id,go)=>{cv=ALL.find(v=>v[2]===id);screen(go);if(go){const st=$("#stage"),r=st.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight){const y=r.top+scrollY-16;scrollTo({top:y,behavior:"smooth"});setTimeout(()=>{if(Math.abs(st.getBoundingClientRect().top-16)>40)scrollTo({top:st.getBoundingClientRect().top+scrollY-16,behavior:"instant"})},900)}}};
+$("#eps").innerHTML=V.map(v=>v[2]?`<button class="ep" type="button" data-v="${v[2]}" aria-current="false"><span class="im"><img loading="lazy" src="https://i.ytimg.com/vi/${v[2]}/mqdefault.jpg" alt="">${live(v)?"":`<span class="soon">${short(v[3])} 首播</span>`}</span><span class="n">${lab(v)}</span><span>${v[4]}</span></button>`:`<button class="ep" type="button" disabled><span class="im"><img loading="lazy" src="img/${DAYS[v[0]-1][4]}S.jpg" alt=""><span class="soon">準備中</span></span><span class="n">${lab(v)}</span><span>${DAYS[v[0]-1][0]}，${DAYS[v[0]-1][1]}</span></button>`).join("");
+const up=ALL.filter(v=>v[2]&&!live(v));
+$("#sched").textContent=up.length?`每天中午 12 點在 YouTube 首播一集，全集 ${when(FULL[3])}首播。`:"每天一集，加上 13 分鐘的全集。";
+const watch=d=>{const a=V.filter(v=>v[0]===d&&v[2]);return a.length?`<div class="watch">${a.map(v=>`<button type="button" data-v="${v[2]}">▶ 看${v[1]||"這天的影片"}</button>`).join("")}</div>`:""};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b&&!b.disabled){stop();playV(b.dataset.v,true)}});
+$("#scr").addEventListener("click",e=>{if(e.target.closest("button"))screen(true)});
+screen(false);
+const dayHTML=(i,w)=>{const d=DAYS[i],m=of(i+1).filter(p=>p[1]!==d[4]);return `<article class="day ${w?"w2":""}" id="day-${i+1}"><button class="shot" type="button" data-p="${d[4]}" aria-label="放大：${name(d[4])}"><img loading="lazy" src="img/${d[4]}${w?"L":"S"}.jpg" alt="${name(d[4])}"></button>${m.length?`<div class="th">${m.map(p=>`<button type="button" data-p="${p[1]}" aria-label="放大：${p[2]}"><img loading="lazy" src="img/${p[1]}S.jpg" alt="${p[2]}"></button>`).join("")}</div>`:""}<h3>第 ${i+1} 天 ${d[0]}</h3><p class="rt">${d[1]}</p><div class="meta"><span class="n">${d[2]} km</span><small>爬升 ${d[3]} m</small><small>${date(i)}</small></div><p class="s">${d[5]}</p>${watch(i+1)}</article>`};
 $("#book").innerHTML=CH.map(c=>{const a=DAYS.slice(c[2]-1,c[3]);return `<section class="band ch ${c[4]}"><div class="wrap"><header><h2>${c[0]}</h2><p>${c[1]}，${fmt(a.reduce((s,d)=>s+d[2],0))} 公里，爬升 ${fmt(a.reduce((s,d)=>s+d[3],0))} 公尺</p></header><div class="grid ${c[5]}">${a.map((d,j)=>dayHTML(c[2]-1+j,c[2]===13&&j===0)).join("")}</div></div></section>`}).join("");
 const box=$("#box");let cur=0;
 const show=i=>{cur=(i+D.ph.length)%D.ph.length;const p=D.ph[cur];$("#big").src=`img/${p[1]}L.jpg`;$("#big").alt=p[2];$("#cap").textContent=`第 ${p[0]} 天　${p[2]}　${cur+1} / ${D.ph.length}`};
