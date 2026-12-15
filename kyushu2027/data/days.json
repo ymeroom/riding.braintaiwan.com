@@ -632,7 +632,7 @@
   "date": "2027-04-27",
   "region": "kyushu",
   "route": "小郡 → 福岡",
-  "note": "還車；4/29 起是黃金週，福岡住宿早點訂",
+  "note": "騎回福岡；4/29 起是黃金週，福岡住宿早點訂",
   "km": 23.8,
   "climb_m": 72,
   "stops": [
@@ -646,7 +646,7 @@
   "hotel": {
    "name": "UNPLAN Fukuoka",
    "romaji": "UNPLAN Fukuoka",
-   "note": "已選，還沒訂；3/30 住同一間；大濠公園站旁"
+   "note": "已選，還沒訂；住 4/27、4/28 兩晚；3/30 住同一間；大濠公園站旁"
   },
   "recheck": "BRouter 拆段估算（依原 NAVITIME 數字按比例換算），等 NAVITIME 查過再更新"
  },
@@ -654,34 +654,27 @@
   "day": 29,
   "date": "2027-04-28",
   "region": "rest",
-  "route": "預備日・可回台",
-  "note": "",
+  "route": "預備日・還車",
+  "note": "前面延誤就用這天補騎；沒延誤就還車、整理行李",
   "km": 0,
   "climb_m": 0,
   "stops": [],
   "prefectures": [
    "福岡県"
-  ]
+  ],
+  "stay": "福岡",
+  "hotel": {
+   "name": "UNPLAN Fukuoka",
+   "romaji": "UNPLAN Fukuoka",
+   "note": "已選，還沒訂；住 4/27、4/28 兩晚；3/30 住同一間；大濠公園站旁"
+  }
  },
  {
   "day": 30,
   "date": "2027-04-29",
   "region": "rest",
-  "route": "預備日・可回台",
-  "note": "",
-  "km": 0,
-  "climb_m": 0,
-  "stops": [],
-  "prefectures": [
-   "福岡県"
-  ]
- },
- {
-  "day": 31,
-  "date": "2027-04-30",
-  "region": "rest",
-  "route": "預備日・可回台",
-  "note": "",
+  "route": "搭機回台",
+  "note": "下午從福岡機場國際線起飛；國際線要從地下鐵福岡空港站轉接駁巴士，提早到",
   "km": 0,
   "climb_m": 0,
   "stops": [],
