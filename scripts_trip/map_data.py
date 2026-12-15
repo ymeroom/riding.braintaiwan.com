@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 
 from build import Trip, is_ride, weeks
-from route_map import layout
+from route_map import layout, riding_weeks
 
 LAND = "https://raw.githubusercontent.com/smartnews-smri/japan-topography/main/data/municipality/topojson/s0010/prefectures.json"
 MARGIN = 0.05            # degrees of map kept beyond what the views show
@@ -153,7 +153,7 @@ def main(t, want, land):
         have = old["days"].get(k)
         fresh = have and have["plan"] == plan and d["day"] not in want
         m["days"][k] = have if fresh else {"plan": plan, "legs": fetch_day(t, d)}
-    frame, _, views = layout(t.days, {n: d["legs"] for n, d in m["days"].items()}, weeks(t.days))
+    frame, _, views = layout(t.days, {n: d["legs"] for n, d in m["days"].items()}, riding_weeks(weeks(t.days)))
     xs, ys = zip(*(frame.degrees(q) for v in views for x, y, w, h in v for q in ((x, y), (x + w, y + h))))
     box = [round(v, 2) for v in (min(xs) - MARGIN, min(ys) - MARGIN, max(xs) + MARGIN, max(ys) + MARGIN)]
     if land or old.get("box") != box:

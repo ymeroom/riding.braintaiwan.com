@@ -102,6 +102,11 @@ def view(pts, least, pad):
     return [round((min(xs) + max(xs) - w) / 2), round((min(ys) + max(ys) - h) / 2), round(w), round(h)]
 
 
+def riding_weeks(weeks):
+    """The weeks the map can zoom to: a week of only rest or reserve days has no line to show."""
+    return [w for w in weeks if any(d["km"] > 0 for d in w)]
+
+
 def layout(days, legs, weeks):
     """The projection, each day's projected legs, and the choice of views for the whole trip and for every week."""
     f = Frame([p for ls in legs.values() for leg in ls for p in next(iter(leg.values()))])
@@ -224,7 +229,7 @@ SHARES = [.5, .45, .55, .4, .6, .35, .65, .3, .7, .25, .75, .2, .8]
 # ---------------------------------------------------------------- the section
 
 def section(t, weeks, md, totals, regions):
-    m, wk = t.map, weeks(t.days)
+    m, wk = t.map, riding_weeks(weeks(t.days))
     f, rides, choices = layout(t.days, {n: d["legs"] for n, d in m["days"].items()}, wk)
     spot = lambda name: f((t.places[name]["lon"], t.places[name]["lat"]))
     lines = {n: [p for k, p in legs if k == "ride"] for n, legs in rides.items()}
