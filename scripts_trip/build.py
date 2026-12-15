@@ -31,6 +31,7 @@ class Trip:
         self.places = self.load("places")
         self.emergency = self.load("emergency")
         self.legs = self.load("legs")
+        self.spots = self.load("spots") if (self.root / "data" / "spots.json").exists() else None
         self.map = self.load("map") if (self.root / "data" / "map.json").exists() else None
 
     def load(self, name):
@@ -145,6 +146,19 @@ def sec_route(t, d):
             f'<ol class="stops">{rows}</ol>{note}{warn}</section>')
 
 
+def sec_spots(t, d):
+    """What to see and film today; the first spot is the main shot. Days without an entry show nothing."""
+    s = t.spots["days"].get(str(d["day"])) if t.spots else None
+    if not s:
+        return ""
+    rows = "".join(f'<li><div class="what"><b>{E(x["name"])}</b><span>{E(x["note"])}</span></div>'
+                   f'<a class="go" href="{E(gmap(x["query"]))}" target="_blank" rel="noopener" aria-label="在地圖打開 {E(x["name"])}">地圖</a></li>'
+                   for x in s["spots"])
+    care = f'<p class="warn">{E(s["care"])}</p>' if s.get("care") else ""
+    return (f'<section id="spots"><h2>今天的亮點 <small>日出 {E(s["sunrise"])}・日落 {E(s["sunset"])}</small></h2>'
+            f'<ul class="stops">{rows}</ul>{care}<p class="meta">時間和票價查於 {E(t.spots["checked"])}，出發前再確認。</p></section>')
+
+
 def sec_stay(t, d):
     if "stay" not in d:
         return ""
@@ -172,7 +186,7 @@ def daily_page(t, d):
     sub = f'{num(d["km"])} km・爬升 {d["climb_m"]} m' if is_ride(d) else (d["note"] or "不騎車")
     body = (f'<div class="top"><div class="row">{prev_}<span class="d">Day {n}・{md(d)}（{weekday(d)}）</span>{next_}</div></div>\n'
             f'<main><header><h1>{E(d["route"])}</h1><p>{E(sub)}</p></header>\n'
-            + (sec_route(t, d) if is_ride(d) else "") + sec_stay(t, d) + sec_sos(t)
+            + (sec_route(t, d) if is_ride(d) else "") + sec_spots(t, d) + sec_stay(t, d) + sec_sos(t)
             + '\n<footer class="links"><a href="../index.html">31 天總覽</a></footer></main>'.replace("31", str(last)))
     return shell(f'Day {n} {d["route"]}', f'{t.meta["title"]} Day {n}：{d["route"]}', body)
 
