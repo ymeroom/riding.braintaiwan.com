@@ -1,14 +1,33 @@
 [
  {
   "day": 1,
+  "date": "2027-03-30",
+  "region": "rest",
+  "route": "抵達福岡",
+  "note": "傍晚到福岡機場國際線，搭接駁巴士到國內線的地下鐵福岡空港站，空港線直達大濠公園站（UNPLAN 就在旁邊）；晚上走路去舞鶴公園（福岡城跡）看夜櫻；單車請店家送到旅館（待確認）",
+  "km": 0,
+  "climb_m": 0,
+  "stops": [],
+  "stay": "福岡",
+  "prefectures": [
+   "福岡県"
+  ],
+  "hotel": {
+   "name": "UNPLAN Fukuoka",
+   "romaji": "UNPLAN Fukuoka",
+   "note": "已訂；附早餐；大濠公園站旁"
+  }
+ },
+ {
+  "day": 2,
   "date": "2027-03-31",
   "region": "honshu",
-  "route": "福岡機場 → 下關",
-  "note": "",
-  "km": 87.2,
-  "climb_m": 361,
+  "route": "福岡 → 下關",
+  "note": "從大濠公園出發；經門司港，走關門人行隧道或搭關門汽船到下關",
+  "km": 91.5,
+  "climb_m": 241,
   "stops": [
-   "福岡機場",
+   "福岡",
    "下關"
   ],
   "stay": "下關",
@@ -20,10 +39,11 @@
    "name": "ヴィアイン下関〈維新の湯〉",
    "romaji": "Via Inn Shimonoseki, Ishin no Yu",
    "note": "已選，還沒訂；不附餐"
-  }
+  },
+  "recheck": "改從大濠公園出發，目前是 BRouter 估算，等 NAVITIME 查過再更新"
  },
  {
-  "day": 2,
+  "day": 3,
   "date": "2027-04-01",
   "region": "honshu",
   "route": "下關 → 防府",
@@ -45,7 +65,7 @@
   }
  },
  {
-  "day": 3,
+  "day": 4,
   "date": "2027-04-02",
   "region": "honshu",
   "route": "防府 → 柳井",
@@ -67,7 +87,7 @@
   }
  },
  {
-  "day": 4,
+  "day": 5,
   "date": "2027-04-03",
   "region": "honshu",
   "route": "柳井 → 岩國錦帶橋 → 宮島口",
@@ -92,7 +112,7 @@
   "recheck": "BRouter 拆段估算（依原 NAVITIME 數字按比例換算），等 NAVITIME 查過再更新"
  },
  {
-  "day": 5,
+  "day": 6,
   "date": "2027-04-04",
   "region": "honshu",
   "route": "宮島口 → 廣島 → 竹原",
@@ -116,7 +136,7 @@
   "recheck": "BRouter 拆段估算（依原 NAVITIME 數字按比例換算），等 NAVITIME 查過再更新"
  },
  {
-  "day": 6,
+  "day": 7,
   "date": "2027-04-05",
   "region": "honshu",
   "route": "竹原 → 尾道 → 瀨戶田",
@@ -139,7 +159,7 @@
   }
  },
  {
-  "day": 7,
+  "day": 8,
   "date": "2027-04-06",
   "region": "honshu",
   "route": "瀨戶田 → 今治",
@@ -163,7 +183,7 @@
   "recheck": "BRouter 拆段估算（依原 NAVITIME 數字按比例換算），等 NAVITIME 查過再更新"
  },
  {
-  "day": 8,
+  "day": 9,
   "date": "2027-04-07",
   "region": "shikoku",
   "route": "今治 → 道後 → 雙海",
@@ -182,7 +202,7 @@
   "recheck": "BRouter 拆段估算（依原 NAVITIME 數字按比例換算），等 NAVITIME 查過再更新"
  },
  {
-  "day": 9,
+  "day": 10,
   "date": "2027-04-08",
   "region": "shikoku",
   "route": "雙海 → 八幡濱",
@@ -206,7 +226,7 @@
   "recheck": "BRouter 拆段估算（依原 NAVITIME 數字按比例換算），等 NAVITIME 查過再更新"
  },
  {
-  "day": 10,
+  "day": 11,
   "date": "2027-04-09",
   "region": "kyushu",
   "route": "別府 → 湯布院",
@@ -228,7 +248,7 @@
   }
  },
  {
-  "day": 11,
+  "day": 12,
   "date": "2027-04-10",
   "region": "kyushu",
   "route": "湯布院 → 水分峠 → 筋湯溫泉",
@@ -252,7 +272,7 @@
   "recheck": "改住筋湯溫泉，目前是 BRouter 估算，等 NAVITIME 查過再更新"
  },
  {
-  "day": 12,
+  "day": 13,
   "date": "2027-04-11",
   "region": "kyushu",
   "route": "筋湯溫泉 → 牧ノ戸峠 → 阿蘇站",
@@ -277,7 +297,7 @@
   "recheck": "改從筋湯溫泉出發，目前是 BRouter 估算，等 NAVITIME 查過再更新"
  },
  {
-  "day": 13,
+  "day": 14,
   "date": "2027-04-12",
   "region": "kyushu",
   "route": "阿蘇站 → 草千里 → 南阿蘇（吉田）",
@@ -301,7 +321,7 @@
   ]
  },
  {
-  "day": 14,
+  "day": 15,
   "date": "2027-04-13",
   "region": "kyushu",
   "route": "南阿蘇 → 高森 → 高千穗",
@@ -326,7 +346,7 @@
   }
  },
  {
-  "day": 15,
+  "day": 16,
   "date": "2027-04-14",
   "region": "kyushu",
   "route": "高千穗 → 日向",
@@ -348,7 +368,7 @@
   }
  },
  {
-  "day": 16,
+  "day": 17,
   "date": "2027-04-15",
   "region": "kyushu",
   "route": "日向 → 宮崎 → 青島",
@@ -372,7 +392,7 @@
   "recheck": "BRouter 拆段估算（依原 NAVITIME 數字按比例換算），等 NAVITIME 查過再更新"
  },
  {
-  "day": 17,
+  "day": 18,
   "date": "2027-04-16",
   "region": "kyushu",
   "route": "青島 → 鵜戶神宮 → 串間",
@@ -396,7 +416,7 @@
   "recheck": "BRouter 拆段估算（依原 NAVITIME 數字按比例換算），等 NAVITIME 查過再更新"
  },
  {
-  "day": 18,
+  "day": 19,
   "date": "2027-04-17",
   "region": "kyushu",
   "route": "串間 → 志布志 → 垂水",
@@ -420,7 +440,7 @@
   }
  },
  {
-  "day": 19,
+  "day": 20,
   "date": "2027-04-18",
   "region": "kyushu",
   "route": "櫻島環島一周",
@@ -441,7 +461,7 @@
   }
  },
  {
-  "day": 20,
+  "day": 21,
   "date": "2027-04-19",
   "region": "kyushu",
   "route": "鹿兒島 → 川內",
@@ -463,7 +483,7 @@
   }
  },
  {
-  "day": 21,
+  "day": 22,
   "date": "2027-04-20",
   "region": "kyushu",
   "route": "川內 → 阿久根 → 出水 → 水俁",
@@ -488,7 +508,7 @@
   }
  },
  {
-  "day": 22,
+  "day": 23,
   "date": "2027-04-21",
   "region": "kyushu",
   "route": "水俁 → 八代",
@@ -511,7 +531,7 @@
   "recheck": "BRouter 拆段估算（依原 NAVITIME 數字按比例換算），等 NAVITIME 查過再更新"
  },
  {
-  "day": 23,
+  "day": 24,
   "date": "2027-04-22",
   "region": "kyushu",
   "route": "八代 → 熊本",
@@ -534,7 +554,7 @@
   "recheck": "BRouter 拆段估算（依原 NAVITIME 數字按比例換算），等 NAVITIME 查過再更新"
  },
  {
-  "day": 24,
+  "day": 25,
   "date": "2027-04-23",
   "region": "kyushu",
   "route": "熊本港 → 島原 → 雲仙",
@@ -558,7 +578,7 @@
   ]
  },
  {
-  "day": 25,
+  "day": 26,
   "date": "2027-04-24",
   "region": "kyushu",
   "route": "雲仙 → 長崎",
@@ -580,7 +600,7 @@
   }
  },
  {
-  "day": 26,
+  "day": 27,
   "date": "2027-04-25",
   "region": "kyushu",
   "route": "長崎 → 大村 → 嬉野",
@@ -604,7 +624,7 @@
   }
  },
  {
-  "day": 27,
+  "day": 28,
   "date": "2027-04-26",
   "region": "kyushu",
   "route": "嬉野 → 佐賀 → 小郡",
@@ -628,13 +648,13 @@
   }
  },
  {
-  "day": 28,
+  "day": 29,
   "date": "2027-04-27",
   "region": "kyushu",
   "route": "小郡 → 福岡",
   "note": "騎回福岡；4/29 起是黃金週，福岡住宿早點訂",
-  "km": 23.8,
-  "climb_m": 72,
+  "km": 27.4,
+  "climb_m": 96,
   "stops": [
    "小郡",
    "福岡"
@@ -651,7 +671,7 @@
   "recheck": "BRouter 拆段估算（依原 NAVITIME 數字按比例換算），等 NAVITIME 查過再更新"
  },
  {
-  "day": 29,
+  "day": 30,
   "date": "2027-04-28",
   "region": "rest",
   "route": "預備日・還車",
@@ -670,7 +690,7 @@
   }
  },
  {
-  "day": 30,
+  "day": 31,
   "date": "2027-04-29",
   "region": "rest",
   "route": "搭機回台",

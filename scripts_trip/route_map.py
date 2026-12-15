@@ -239,7 +239,8 @@ def section(t, weeks, md, totals, regions):
         """Week pills, then the start, the rest towns and the other overnight towns while there is room."""
         lay = Layer(box, every)
         rest = [d["stay"] for d in t.days if d["region"] == "rest" and "stay" in d]
-        names = list(dict.fromkeys([t.days[0]["stops"][0], *rest, *(d["stay"] for d in t.days if "stay" in d)]))
+        start = next(d["stops"][0] for d in t.days if d["stops"])   # the trip may open with an arrival day
+        names = list(dict.fromkeys([start, *rest, *(d["stay"] for d in t.days if "stay" in d)]))
         for n in names:
             lay.dot(spot(n))
         for i, w in enumerate(wk, 1):
