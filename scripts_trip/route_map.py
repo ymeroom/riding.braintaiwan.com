@@ -228,8 +228,8 @@ SHARES = [.5, .45, .55, .4, .6, .35, .65, .3, .7, .25, .75, .2, .8]
 
 # ---------------------------------------------------------------- the section
 
-def section(t, weeks, md, totals, regions):
-    m, wk = t.map, riding_weeks(weeks(t.days))
+def section(t, md, totals):
+    m, unit, wk = t.map, t.unit, riding_weeks(t.groups())
     f, rides, choices = layout(t.days, {n: d["legs"] for n, d in m["days"].items()}, wk)
     spot = lambda name: f((t.places[name]["lon"], t.places[name]["lat"]))
     lines = {n: [p for k, p in legs if k == "ride"] for n, legs in rides.items()}
@@ -246,7 +246,7 @@ def section(t, weeks, md, totals, regions):
         for i, w in enumerate(wk, 1):
             ride = [p for d in w for ln in lines.get(d["day"], []) for p in ln]
             color = next(d["region"] for d in w if d["day"] in lines)
-            lay.badge(lay.on_or_beside(ride), f"第{i}週", f"#week{i}", color, i, f"放大第 {i} 週")
+            lay.badge(lay.on_or_beside(ride), f"第{i}{unit}", f"#week{i}", color, i, f"放大第 {i} {unit}")
         for n in names:
             if lay.name(spot(n), n.split("（")[0], (5,)):
                 lay.mark(spot(n))
@@ -306,17 +306,19 @@ def section(t, weeks, md, totals, regions):
 
     whole, up = totals(t.days)
     first = f'{md(t.days[0])}–{md(t.days[-1])}・{whole:,} km・爬升 {up:,} m'
-    sums = f'<p class="sum">全程 {first}<small>點「第幾週」放大，再點號碼看當天。</small></p>'
+    sums = f'<p class="sum">全程 {first}<small>點「第幾{unit}」放大，再點號碼看當天。</small></p>'
     for i, w in enumerate(wk, 1):
         k, u = totals(w)
-        sums += f'<p class="sum" hidden>第 {i} 週 {md(w[0])}–{md(w[-1])}・{k:,} km・爬升 {u:,} m<small>號碼是第幾天，點了看當天。</small></p>'
-    buttons = "".join(f'<button type="button" aria-pressed="{str(i == 0).lower()}">{"全程" if not i else f"第{i}週"}</button>' for i in range(len(wk) + 1))
-    key = "".join(f'<span><i style="background:var(--{k})"></i>{v}</span>' for k, v in regions.items()) + '<span><i class="sea"></i>渡輪</span>'
+        sums += f'<p class="sum" hidden>第 {i} {unit} {md(w[0])}–{md(w[-1])}・{k:,} km・爬升 {u:,} m<small>號碼是第幾天，點了看當天。</small></p>'
+    buttons = "".join(f'<button type="button" aria-pressed="{str(i == 0).lower()}">{"全程" if not i else f"第{i}{unit}"}</button>' for i in range(len(wk) + 1))
+    key = "".join(f'<span><i style="background:var(--{k})"></i>{E(r["label"])}</span>' for k, r in t.meta["regions"].items())
+    if any(kind == "ferry" for legs in rides.values() for kind, _ in legs):
+        key += '<span><i class="sea"></i>渡輪</span>'
     labels = "".join(f'<div class="lay"{" hidden" if i else ""}>{"".join(x.html)}</div>' for i, x in enumerate(layers))
     return (f'<section class="map"><div class="views" hidden role="group" aria-label="地圖範圍">{buttons}</div><div aria-live="polite">{sums}</div>'
             f'<div class="plot" data-views="{json.dumps(views, separators=(",", ":"))}">'
             f'<svg viewBox="{" ".join(map(str, views[0]))}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{E(t.meta["title"])}路線地圖">'
             f'<path class="land" d="{land}"/><path class="edge" d="{edge}"/>{groups}</svg>{labels}</div>'
             f'<div class="key">{key}</div>'
-            '<p class="meta">路線是示意，里程以 NAVITIME 為準。底圖：國土數值情報（行政區域資料，日本國土交通省）加工製作。路線：BRouter，© OpenStreetMap contributors。</p>'
+            f'<p class="meta">{E(t.meta["map"]["credit"])}</p>'
             f'</section>\n<script>{JS}</script>\n')

@@ -6,6 +6,17 @@
 
 Every page is generated: change the data and re-run, never edit the HTML.
 Writes only inside the trip folder, and never into its data/.
+
+What differs between countries is set in data/trip.json:
+    regions      {key: {label, light, dark, code}}; colours for light and dark mode, code for the checklist.
+                 "rest" is required: it marks the days without riding
+    timezone     {name, utc_offset}, for the "today" page
+    map          {land: {url, member, object}, credit}; member is the file inside a .tgz, object the
+                 TopoJSON object to draw (without it, all of them)
+    segments     optional [{title}]: a trip ridden in several goes. Every day then has "segment" (1, 2, ...),
+                 dates may jump between segments, and the site is grouped by segment instead of by week
+    bike_phrase, checklist   optional
+In places.json and in a hotel, "ja" and "romaji" are optional.
 """
 import html
 import json
@@ -19,7 +30,6 @@ import route_map
 REPO = Path(__file__).resolve().parents[1]
 E = html.escape
 WEEKDAY = "一二三四五六日"
-REGION = {"honshu": "本州・瀨戶內", "shikoku": "四國", "kyushu": "九州", "rest": "休息"}
 
 
 class Trip:
@@ -33,6 +43,16 @@ class Trip:
         self.legs = self.load("legs")
         self.spots = self.load("spots") if (self.root / "data" / "spots.json").exists() else None
         self.map = self.load("map") if (self.root / "data" / "map.json").exists() else None
+
+    @property
+    def unit(self):
+        """What the days are grouped by, as the reader sees it."""
+        return "段" if "segments" in self.meta else "週"
+
+    def groups(self):
+        if "segments" in self.meta:
+            return [[d for d in self.days if d.get("segment") == i] for i in range(1, len(self.meta["segments"]) + 1)]
+        return [self.days[i:i + 7] for i in range(0, len(self.days), 7)]
 
     def load(self, name):
         return json.loads((self.root / "data" / f"{name}.json").read_text(encoding="utf-8"))
@@ -64,16 +84,17 @@ def totals(days):
     return round(sum(d["km"] for d in days)), sum(d["climb_m"] for d in days)
 
 
-def weeks(days):
-    return [days[i:i + 7] for i in range(0, len(days), 7)]
-
-
 def is_ride(d):
     return d["km"] > 0
 
 
 def gmap(query):
     return f"https://www.google.com/maps/search/?api=1&query={quote(query)}"
+
+
+def local_name(x):
+    """The name to show or say to locals, when it is written differently from ours."""
+    return f'{E(x["ja"])}（{E(x["romaji"])}）' if x.get("ja") else ""
 
 
 def tel(t):
@@ -83,8 +104,8 @@ def tel(t):
 # ---------------------------------------------------------------- page shell
 
 CSS = """
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1f24;--muted:#61656e;--line:#e2ddd2;--accent:#b8442c;--accent-ink:#fff;--blue:#27405f;--chip:#efe9dd;--honshu:#27405f;--shikoku:#9a7412;--kyushu:#b8442c;--rest:#8a8d94;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#15171b;--card:#1f2228;--ink:#eceae5;--muted:#a3a6ad;--line:#33363d;--accent:#e2735b;--accent-ink:#15171b;--blue:#9db7d6;--chip:#2a2d34;--honshu:#9db7d6;--shikoku:#d9b45a;--kyushu:#e2735b;--rest:#7d8088;color-scheme:dark}}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1f24;--muted:#61656e;--line:#e2ddd2;--accent:#b8442c;--accent-ink:#fff;--blue:#27405f;--chip:#efe9dd;@light@color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#15171b;--card:#1f2228;--ink:#eceae5;--muted:#a3a6ad;--line:#33363d;--accent:#e2735b;--accent-ink:#15171b;--blue:#9db7d6;--chip:#2a2d34;@dark@color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 main,.top .row{max-width:640px;margin:0 auto}
@@ -120,13 +141,20 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offs
 """
 
 
-def shell(title, desc, body, css=""):
+def base_css(t):
+    css = CSS
+    for mode in ("light", "dark"):
+        css = css.replace(f"@{mode}@", "".join(f"--{k}:{r[mode]};" for k, r in t.meta["regions"].items()))
+    return css
+
+
+def shell(t, title, desc, body, css=""):
     return f"""<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<style>{CSS}{css}</style></head><body>
+<style>{base_css(t)}{css}</style></head><body>
 {body}
 </body></html>
 """
@@ -138,7 +166,8 @@ def sec_route(t, d):
     rows = ""
     for key in d["stops"]:
         p = t.places[key]
-        rows += (f'<li><div class="what"><b>{E(key)}</b><span>{E(p["ja"])}（{E(p["romaji"])}）</span></div>'
+        name = local_name(p)
+        rows += (f'<li><div class="what"><b>{E(key)}</b>{f"<span>{name}</span>" if name else ""}</div>'
                  f'<a class="go" href="{E(gmap(p["query"]))}" target="_blank" rel="noopener" aria-label="在地圖打開 {E(key)}">地圖</a></li>')
     note = f'<p class="meta">{E(d["note"])}</p>' if d["note"] else ""
     warn = f'<p class="warn">里程待重查：{E(d["recheck"])}。</p>' if d.get("recheck") else ""
@@ -162,14 +191,15 @@ def sec_spots(t, d):
 def sec_stay(t, d):
     if "stay" not in d:
         return ""
-    p, h, b = t.places[d["stay"]], d.get("hotel"), t.meta["bike_phrase"]
+    p, h, b = t.places[d["stay"]], d.get("hotel"), t.meta.get("bike_phrase")
     if h:
-        body = f'<p class="big">{E(h["name"])}</p><p class="meta">{E(h["romaji"])}</p><p class="meta">{E(h["note"])}</p>'
+        romaji = f'<p class="meta">{E(h["romaji"])}</p>' if h.get("romaji") else ""
+        body = f'<p class="big">{E(h["name"])}</p>{romaji}<p class="meta">{E(h["note"])}</p>'
     else:
-        body = f'<p class="big">{E(d["stay"])}</p><p class="meta">{E(p["ja"])}（{E(p["romaji"])}）・住宿還沒訂</p>'
-    return (f'<section id="stay"><h2>今晚住宿</h2>{body}'
-            f'<details><summary>問能不能停單車</summary><p lang="ja">{E(b["ja"])}</p><p class="meta">{E(b["romaji"])}</p>'
-            f'<p class="meta">{E(b["zh"])}</p></details></section>')
+        body = f'<p class="big">{E(d["stay"])}</p><p class="meta">{"・".join(filter(None, (local_name(p), "住宿還沒訂")))}</p>'
+    ask = (f'<details><summary>問能不能停單車</summary><p lang="ja">{E(b["ja"])}</p><p class="meta">{E(b["romaji"])}</p>'
+           f'<p class="meta">{E(b["zh"])}</p></details>') if b else ""
+    return f'<section id="stay"><h2>今晚住宿</h2>{body}{ask}</section>'
 
 
 def sec_sos(t):
@@ -188,7 +218,7 @@ def daily_page(t, d):
             f'<main><header><h1>{E(d["route"])}</h1><p>{E(sub)}</p></header>\n'
             + (sec_route(t, d) if is_ride(d) else "") + sec_spots(t, d) + sec_stay(t, d) + sec_sos(t)
             + '\n<footer class="links"><a href="../index.html">31 天總覽</a></footer></main>'.replace("31", str(last)))
-    return shell(f'Day {n} {d["route"]}', f'{t.meta["title"]} Day {n}：{d["route"]}', body)
+    return shell(t, f'Day {n} {d["route"]}', f'{t.meta["title"]} Day {n}：{d["route"]}', body)
 
 
 # ---------------------------------------------------------------- index and today
@@ -196,13 +226,14 @@ def daily_page(t, d):
 def index_page(t):
     km, up = totals(t.days)
     rides = [d for d in t.days if is_ride(d)]
+    checklist = f'<a href="{E(t.meta["checklist"])}" target="_blank" rel="noopener">勾選頁（本人用）</a>' if t.meta.get("checklist") else ""
     body = (f'<main><header><h1>{E(t.meta["title"])}</h1><p>{E(t.meta["subtitle"])}<br>{md(t.days[0])}–{md(t.days[-1])}</p>'
             f'<div class="tally"><div><b>{km:,}</b><span>km</span></div><div><b>{up:,}</b><span>爬升 m</span></div>'
             f'<div><b>{len(rides)}</b><span>騎行日／共 {len(t.days)} 天</span></div></div></header>\n'
-            f'<nav class="links"><a class="main" href="today/">今日重點</a>'
-            f'<a href="{E(t.meta["checklist"])}" target="_blank" rel="noopener">勾選頁（本人用）</a></nav>\n'
-            + (route_map.section(t, weeks, md, totals, REGION) if t.map else ""))
-    for i, w in enumerate(weeks(t.days), 1):
+            f'<nav class="links"><a class="main" href="today/">今日重點</a>{checklist}</nav>\n'
+            + (route_map.section(t, md, totals) if t.map else ""))
+    for i, w in enumerate(t.groups(), 1):
+        title = f'：{E(t.meta["segments"][i - 1]["title"])}' if "segments" in t.meta else ""
         k, u = totals(w)
         rows = ""
         for d in w:
@@ -210,24 +241,34 @@ def index_page(t):
             note = "　".join(x for x in (d["note"], "里程待重查" if d.get("recheck") else "") if x)
             rows += (f'<li><a href="daily/day{d["day"]}.html" style="--c:var(--{d["region"]})"><span class="n">Day {d["day"]}<small>{md(d)}（{weekday(d)}）</small></span>'
                      f'<span class="r">{E(d["route"])}{f"<small>{E(note)}</small>" if note else ""}</span><span class="q">{q}</span></a></li>')
-        body += (f'<section id="week{i}"><h2>第 {i} 週 <small>{md(w[0])}–{md(w[-1])}・{k:,} km・爬升 {u:,} m</small></h2><ol class="days">{rows}</ol></section>\n')
+        body += (f'<section id="week{i}"><h2>第 {i} {t.unit}{title} <small>{md(w[0])}–{md(w[-1])}・{k:,} km・爬升 {u:,} m</small></h2><ol class="days">{rows}</ol></section>\n')
     recheck = "、".join(str(d["day"]) for d in t.days if d.get("recheck"))
     src = t.meta["source"] + (f"（Day {recheck} 除外，待重查）" if recheck else "")
     body += (f'<p class="meta">{E(src)}。</p>\n<footer class="links"><a href="../index.html">2026 東京單車旅行</a></footer></main>')
-    return shell(t.meta["title"], f'{t.meta["title"]}：{t.meta["subtitle"]}，{len(t.days)} 天 {km:,} km', body, route_map.CSS)
+    return shell(t, t.meta["title"], f'{t.meta["title"]}：{t.meta["subtitle"]}，{len(t.days)} 天 {km:,} km', body, route_map.CSS)
 
 
 def today_page(t):
-    """Shows today's page (Japan time) in place, so a home-screen bookmark keeps working every day."""
-    s, n = date.fromisoformat(t.meta["start"]), len(t.days)
+    """Shows today's page (the trip's local time) in place, so a home-screen bookmark keeps working every day.
+
+    Between two segments it shows the first day of the next one.
+    """
+    s, n, zone = date.fromisoformat(t.meta["start"]), len(t.days), t.meta["timezone"]
+    if "segments" in t.meta:
+        pick = f"""  var days = {json.dumps([d["date"] for d in t.days])};
+  var today = new Date(Date.now() + {zone["utc_offset"]} * 3600 * 1000).toISOString().slice(0, 10);
+  var n = days.filter(function (d) {{ return d < today; }}).length + 1;
+  n = Math.min(days.length, n);"""
+    else:
+        pick = f"""  var start = Date.UTC({s.year}, {s.month - 1}, {s.day}), last = {n};
+  var jst = new Date(Date.now() + {zone["utc_offset"]} * 3600 * 1000);
+  var today = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate());
+  var n = Math.min(last, Math.max(1, Math.round((today - start) / 86400000) + 1));"""
     links = "".join(f'<a href="../daily/day{d["day"]}.html">Day {d["day"]}</a>' for d in t.days)
     body = f"""<main><h1>今日重點</h1><p id="msg">正在打開今天的行程…</p><nav class="links">{links}</nav></main>
 <script>
 (function () {{
-  var start = Date.UTC({s.year}, {s.month - 1}, {s.day}), last = {n};
-  var jst = new Date(Date.now() + 9 * 3600 * 1000);
-  var today = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate());
-  var n = Math.min(last, Math.max(1, Math.round((today - start) / 86400000) + 1));
+{pick}
   fetch('../daily/day' + n + '.html', {{ cache: 'no-cache' }})
     .then(function (r) {{ if (!r.ok) throw new Error(r.status); return r.text(); }})
     .then(function (page) {{
@@ -237,11 +278,11 @@ def today_page(t):
     .catch(function () {{ document.getElementById('msg').textContent = '讀取失敗，請直接點下面的天數。'; }});
 }})();
 </script>"""
-    return shell("今日重點", f'{t.meta["title"]}：自動打開今天（日本時間）的行程', body)
+    return shell(t, "今日重點", f'{t.meta["title"]}：自動打開今天（{zone["name"]}時間）的行程', body)
 
 
 def checklist_rows(t):
-    code = {"honshu": "h", "shikoku": "s", "kyushu": "k", "rest": "r"}
+    code = {k: r["code"] for k, r in t.meta["regions"].items()}
     q = lambda s: "'" + s.replace("\\", "\\\\").replace("'", "\\'") + "'"
     return ",\n".join(f'[{d["day"]},{q(md(d))},{q(weekday(d))},{q(d["route"])},{q(d["note"])},{num(d["km"])},{d["climb_m"]},{q(code[d["region"]])}]'
                       for d in t.days)
