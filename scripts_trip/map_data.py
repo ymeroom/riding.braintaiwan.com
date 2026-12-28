@@ -8,29 +8,36 @@
 This is the only trip script that uses the network. Tracks come from BRouter and follow each
 day's "stops"; data/legs.json overrides a day that needs a ferry, another BRouter profile or an
 extra point. They are for drawing only: the distances on the site are the NAVITIME ones in days.json.
+The coastline source is "map" in data/trip.json.
 """
+import io
 import json
 import math
 import sys
+import tarfile
 import time
 import urllib.error
 import urllib.request
 
-from build import Trip, is_ride, weeks
+from build import Trip, is_ride
 from route_map import layout, riding_weeks
 
-LAND = "https://raw.githubusercontent.com/smartnews-smri/japan-topography/main/data/municipality/topojson/s0010/prefectures.json"
 MARGIN = 0.05            # degrees of map kept beyond what the views show
 TRACK_TOL, LAND_TOL = 0.0008, 0.0010   # degrees, about 80 m and 100 m
 MIN_ISLAND = 6e-5        # square degrees, about 0.6 km2
 
 
-def fetch(url):
+def fetch(url, member=None):
+    """The JSON at a URL, or the JSON file `member` inside the .tgz there."""
     req = urllib.request.Request(url, headers={"User-Agent": "trip-route-map/1.0"})
     for wait in (3, 8, 0):
         try:
             with urllib.request.urlopen(req, timeout=90) as r:
-                return json.load(r)
+                body = r.read()
+            if member:
+                with tarfile.open(fileobj=io.BytesIO(body)) as tar:
+                    return json.load(tar.extractfile(member))
+            return json.loads(body)
         except (urllib.error.URLError, TimeoutError) as e:
             err = e
             time.sleep(wait)
@@ -114,9 +121,9 @@ def area(r):
     return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, r[1:] + r[:1]))) / 2
 
 
-def fetch_land(box):
-    """Prefecture shapes. Neighbours share TopoJSON arcs, so simplifying arc by arc leaves no gaps."""
-    topo = fetch(LAND)
+def fetch_land(src, box):
+    """Prefecture or county shapes. Neighbours share TopoJSON arcs, so simplifying arc by arc leaves no gaps."""
+    topo = fetch(src["url"], src.get("member"))
     (sx, sy), (tx, ty) = topo["transform"]["scale"], topo["transform"]["translate"]
     arcs = []
     for arc in topo["arcs"]:
@@ -127,17 +134,18 @@ def fetch_land(box):
             pts.append([x * sx + tx, y * sy + ty])
         arcs.append(simplify(pts, LAND_TOL))
     rings, used = [], {}
-    for obj in topo["objects"].values():
+    for obj in [topo["objects"][src["object"]]] if "object" in src else topo["objects"].values():
         for g in obj["geometries"]:
             for poly in g["arcs"] if g["type"] == "MultiPolygon" else [g["arcs"]]:
-                ring = []
-                for i in poly[0]:
-                    k = i if i >= 0 else ~i
-                    used[k] = used.get(k, 0) + 1
-                    ring += arcs[i] if i >= 0 else arcs[k][::-1]
-                ring = clip(ring, box)
-                if len(ring) > 3 and area(ring) > MIN_ISLAND:
-                    rings.append(short(ring))
+                for part in poly:      # holes too: a city inside a county fills its hole (the map uses evenodd)
+                    ring = []
+                    for i in part:
+                        k = i if i >= 0 else ~i
+                        used[k] = used.get(k, 0) + 1
+                        ring += arcs[i] if i >= 0 else arcs[k][::-1]
+                    ring = clip(ring, box)
+                    if len(ring) > 3 and area(ring) > MIN_ISLAND:
+                        rings.append(short(ring))
     inside = lambda p: box[0] < p[0] < box[2] and box[1] < p[1] < box[3]
     borders = [short(arcs[k]) for k, n in used.items() if n > 1 and any(map(inside, arcs[k]))]
     return rings, borders
@@ -153,11 +161,11 @@ def main(t, want, land):
         have = old["days"].get(k)
         fresh = have and have["plan"] == plan and d["day"] not in want
         m["days"][k] = have if fresh else {"plan": plan, "legs": fetch_day(t, d)}
-    frame, _, views = layout(t.days, {n: d["legs"] for n, d in m["days"].items()}, riding_weeks(weeks(t.days)))
+    frame, _, views = layout(t.days, {n: d["legs"] for n, d in m["days"].items()}, riding_weeks(t.groups()))
     xs, ys = zip(*(frame.degrees(q) for v in views for x, y, w, h in v for q in ((x, y), (x + w, y + h))))
     box = [round(v, 2) for v in (min(xs) - MARGIN, min(ys) - MARGIN, max(xs) + MARGIN, max(ys) + MARGIN)]
     if land or old.get("box") != box:
-        m["land"], m["borders"] = fetch_land(box)
+        m["land"], m["borders"] = fetch_land(t.meta["map"]["land"], box)
     else:
         m["land"], m["borders"] = old["land"], old["borders"]
     m["box"] = box

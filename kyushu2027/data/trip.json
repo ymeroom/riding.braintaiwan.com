@@ -9,5 +9,41 @@
   "ja": "自転車で行きます。屋根のある場所に置かせていただけますか。",
   "romaji": "Jitensha de ikimasu. Yane no aru basho ni okasete itadakemasu ka.",
   "zh": "我會騎單車過去，可以讓我停在有屋簷的地方嗎？"
+ },
+ "timezone": {
+  "name": "日本",
+  "utc_offset": 9
+ },
+ "regions": {
+  "honshu": {
+   "label": "本州・瀨戶內",
+   "light": "#27405f",
+   "dark": "#9db7d6",
+   "code": "h"
+  },
+  "shikoku": {
+   "label": "四國",
+   "light": "#9a7412",
+   "dark": "#d9b45a",
+   "code": "s"
+  },
+  "kyushu": {
+   "label": "九州",
+   "light": "#b8442c",
+   "dark": "#e2735b",
+   "code": "k"
+  },
+  "rest": {
+   "label": "休息",
+   "light": "#8a8d94",
+   "dark": "#7d8088",
+   "code": "r"
+  }
+ },
+ "map": {
+  "land": {
+   "url": "https://raw.githubusercontent.com/smartnews-smri/japan-topography/main/data/municipality/topojson/s0010/prefectures.json"
+  },
+  "credit": "路線是示意，里程以 NAVITIME 為準。底圖：國土數值情報（行政區域資料，日本國土交通省）加工製作。路線：BRouter，© OpenStreetMap contributors。"
  }
 }

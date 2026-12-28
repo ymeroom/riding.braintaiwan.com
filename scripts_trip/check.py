@@ -12,9 +12,11 @@ from map_data import plan_of
 LIMIT_MB = 150
 PRIVATE = {
     "email": re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),
-    "flight number": re.compile(r"\b(?:CI|BR|JX|IT|MM|JL|NH|GK|TR|CX|JW|7C|TW|LJ)\s?\d{2,4}\b"),
+    "flight number": re.compile(r"\b(?:CI|BR|JX|IT|MM|JL|NH|GK|TR|CX|JW|7C|TW|LJ|AE|B7)\s?\d{2,4}\b"),
     "booking code": re.compile(r"(?:訂房|訂位|予約|確認)(?:代號|代碼|編號|番号)\s*[:：]?\s*[A-Z0-9-]{5,}", re.I),
-    "phone": re.compile(r"(?<![\d.])(?:\+?81[- ]?|0)\d{1,4}-\d{2,4}-\d{3,4}(?!\d)"),
+    "phone": re.compile(
+        r"(?<![\d.])(?:(?:\+?(?:81|886)[- ]?|0)\d{1,4}-\d{2,4}-\d{3,4}"      # Japan, and Taiwan with two dashes
+        r"|09\d{2}-?\d{6}|\(0\d{1,3}\) ?\d{3,4}-?\d{4}|0\d{1,2}-\d{7,8})(?!\d)"),
 }
 
 
@@ -31,9 +33,21 @@ def check_days(t):
     start = date.fromisoformat(t.meta["start"])
     if len(t.days) != t.meta["days"]:
         yield f'{len(t.days)} days, trip.json says {t.meta["days"]}'
+    segments = t.meta.get("segments")
+    if segments and [d.get("segment") for d in t.days] != [i for i, g in enumerate(t.groups(), 1) for _ in g]:
+        yield "segments: every day needs one of the segments in trip.json, in order"
+    if not all(t.groups()):
+        yield "segments: a segment has no days"
+    want = start
     for i, d in enumerate(t.days):
-        if d["day"] != i + 1 or date.fromisoformat(d["date"]) != start + timedelta(days=i):
+        have = date.fromisoformat(d["date"])
+        if segments and i and d.get("segment") != t.days[i - 1].get("segment"):
+            want = max(want, have)                      # a new segment may start any time later
+        if d["day"] != i + 1 or have != want:
             yield f'day {d["day"]}: number or date out of sequence ({d["date"]})'
+        want += timedelta(days=1)
+        if d["region"] not in t.meta["regions"]:
+            yield f'day {d["day"]}: region {d["region"]} is not in trip.json'
         if (d["region"] == "rest") == is_ride(d):
             yield f'day {d["day"]}: region {d["region"]} does not fit {d["km"]} km'
         if is_ride(d) and (d["climb_m"] <= 0 or not d["stops"]):
